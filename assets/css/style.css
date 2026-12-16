@@ -280,8 +280,7 @@ button.tile:hover .tile__shot img { transform: rotate(0) scale(1.04); }
 .cursor { position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none; display: none; will-change: transform; }
 .has-cursor .cursor { display: block; }
 .has-cursor, .has-cursor * { cursor: none !important; }
-.has-cursor input, .has-cursor textarea, .has-cursor select, .has-cursor .term, .has-cursor iframe { cursor: auto !important; }
-.has-cursor .term { cursor: text !important; }
+.has-cursor input:not(.term__input), .has-cursor textarea, .has-cursor select, .has-cursor iframe { cursor: auto !important; }
 .cursor.is-text, .cursor.is-out { opacity: 0; }
 .cursor__arrow { position: absolute; left: -3px; top: -3px; width: 30px; height: 32px; overflow: visible; transition: transform 140ms var(--ease-out); transform-origin: 3px 3px; }
 .cursor.is-down .cursor__arrow { transform: scale(.88); }

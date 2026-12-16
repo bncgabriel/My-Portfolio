@@ -785,7 +785,8 @@
       return "abrir";
     };
     document.addEventListener("pointerover", (e) => {
-      const text = e.target.closest("input, textarea, select, .term, iframe");
+      // no terminal (fundo escuro) a seta própria continua: o I-beam do sistema some ali
+      const text = !e.target.closest(".term") && e.target.closest("input, textarea, select, iframe");
       cur.classList.toggle("is-text", !!text);
       const target = !text && e.target.closest("[data-cursor], a, button");
       // o rótulo só aparece quando a ação não se explica sozinha
