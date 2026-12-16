@@ -1,43 +1,52 @@
-# Gabriel Benicio | Backend Developer Portfolio
-Bem-vindo ao meu portfólio pessoal! Este projeto é um site responsivo e moderno projetado para mostrar minhas habilidades, experiência, projetos e certificações como Desenvolvedor Backend especializado em Java e Python, ainda não está completamente funcional.
+# Gabriel Benicio | Portfólio
 
-Welcome to my personal portfolio! This project is a responsive and modern website designed to showcase my skills, experience, projects, and certifications as a Backend Developer specializing in Java and Python.
+Portfólio de desenvolvedor full stack em forma de área de trabalho: um bento grid de widgets que abrem janelas, um terminal que navega pelo mesmo conteúdo e uma dock com os aplicativos.
 
-> **Nota**: O sistema de mensagens e o BackEnd ainda não foram implementados. Qualquer contato pode ser feito através das redes sociais disponíveis no portfólio.
+Sem build e sem dependências: HTML, CSS e JavaScript puros, fontes servidas localmente.
 
-> **Note**: The messaging system and BackEnd have not been implemented yet. Any contact can be made through the social networks available in the portfolio.
-
-## 🌟 Funcionalidades | Features
-
-## 🌟 Funcionalidades | Features
-
-- **Design Responsivo | Responsive Design**: Otimizado para visualização perfeita em dispositivos desktop, tablet e mobile.  
-    Optimized for seamless viewing on desktop, tablet, and mobile devices.
-
-- **Navegação Dinâmica | Dynamic Navigation**: Rolagem suave e destaque de links ativos para uma melhor experiência do usuário.  
-    Smooth scrolling and active link highlighting for a better user experience.
-
-- **Exibição de Projetos | Projects Showcase**: Descrições detalhadas de projetos, tecnologias utilizadas e links para repositórios ou demonstrações ao vivo.  
-    Detailed descriptions of projects, technologies used, and links to repositories or live demos.
-
-- **Formulário de Contato | Contact Form**: Formulário totalmente funcional para enviar mensagens diretamente para mim.  
-    Fully functional form to send messages directly to me.
-
-- **Certificações | Certifications**: Uma seção dedicada para destacar minhas conquistas profissionais.  
-    A dedicated section to highlight my professional achievements.
-
-- **Estilo com TailwindCSS | TailwindCSS Styling**: Design limpo e moderno impulsionado pelo TailwindCSS.  
-    Clean and modern design powered by TailwindCSS.
-
-## 📂 Estrutura do Projeto | Project Structure
+## Estrutura
 
 ```
-├── index.html
-├── assets/
-│   ├── css/
-│   │   └── style.css
-│   ├── js/
-│   │   └── main.js
-│   └── img/
-│       └── profile.jpg
+├── index.html                # área de trabalho (widgets) e barra superior
+├── DESIGN.md                 # princípios, tokens, componentes e movimento
+└── assets/
+    ├── css/
+    │   ├── tokens.css        # primitivos e tokens semânticos
+    │   └── style.css         # componentes
+    ├── js/
+    │   ├── content.js        # todo o conteúdo (pt e en): perfil, projetos, experiência, stack
+    │   └── main.js           # janelas, dock, terminal, abertura, cursor, parallax, idioma
+    ├── fonts/                # Geist e Geist Mono (woff2)
+    ├── img/
+    ├── docs/                 # currículo
+    └── certifications/
 ```
+
+Para atualizar o portfólio, edite só o `assets/js/content.js`: widgets, janelas e terminal leem dele.
+
+## Rodar localmente
+
+```bash
+python3 -m http.server 8000
+# abra http://localhost:8000
+```
+
+## Funcionalidades
+
+- Abertura em estilo boot (só na primeira visita da sessão, com botão Pular)
+- Widgets que abrem janelas com transição a partir do próprio bloco
+- Janelas arrastáveis, com foco, minimizar, tela cheia (botão ou duplo clique na barra) e fechar (Esc); no celular já abrem em tela cheia
+- Cada janela tem a cara do seu tema: Sobre como "sobre este dev", Projetos como pastas, cada projeto como repositório com abas, Trajetória como cliente Git (empregos são commits, formação é um ramo, certificações são tags), Stack como diagrama de arquitetura que mostra onde cada tecnologia foi usada, Contato como app de e-mail
+- Terminal com `help`, `ls`, `open`, `cat`, `stack`, `experiencia`, `contato`, `cv`, `lang`, histórico e Tab
+- Capas dos projetos: projeto com captura ou logo usa a imagem (`shots`/`logo` em `content.js`); projeto sem imagem ganha uma capa desenhada a partir dos próprios dados (`cover: "flow" | "entities" | "phone" | "endpoints"`), feita em `cover()` no `main.js`. Para trocar por uma captura, adicione o arquivo em `assets/img/projects/` e preencha `shots`
+- Projetos privados (`private: true`) não mostram link de código; a página do projeto oferece pedir uma demonstração pelo Contato
+- `archive` guarda estudos e exercícios; vazio, a lista some da janela Projetos
+- Projeto de celular: `visual: { type: "shots", phone: true }` mostra a captura dentro de uma moldura de aparelho
+- Endereços por janela: `#arauto`, `#terminal`, `#contato`…
+- Quatro layouts com o mesmo conteúdo, trocados no seletor do topo, por `?layout=` ou pelo comando `layout` no terminal:
+  - `bento`: widgets que abrem janelas
+  - `readme`: ícones de área de trabalho e um README com tudo visível
+  - `explorador`: gerenciador de arquivos com barra lateral e páginas
+  - `dividido`: README rolável com terminal fixo ao lado
+- Cursor próprio: seta preta com borda branca e contorno fino, com o rótulo da ação ao lado (abrir, arrastar, abrir link…); papel de parede com parallax
+- Português e inglês; respeita `prefers-reduced-motion`

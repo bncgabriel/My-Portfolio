@@ -1,0 +1,80 @@
+/* =========================================================
+   Tokens — estação de trabalho
+   Primitivos → semânticos. Componentes leem só os semânticos.
+   ========================================================= */
+@font-face { font-family: "Geist"; src: url("../fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  /* ---------- primitivos ---------- */
+  --ink-950: #0B111C;
+  --ink-900: #0E1622;
+  --ink-850: #15233A;
+  --ink-800: #1A2C48;
+  --ink-700: #223A5E;
+  --ink-600: #2C4570;
+  --ink-500: #1C2B44;
+  --gray-0: #FFFFFF;
+  --gray-50: #F4F6F9;
+  --gray-100: #EBEEF3;
+  --gray-200: #DCE1E9;
+  --gray-500: #535D6E;
+  --gray-900: #0F1622;
+  --mist-100: #E9EDF4;
+  --mist-400: #9AA6B8;
+  --cobalt-600: #2F5BEA;
+  --cobalt-700: #2149C9;
+  --cobalt-300: #8FA8FF;
+  --green-600: #0F8A66;
+  --green-300: #4FD1A5;
+  --amber-500: #E08A2E;
+
+  /* ---------- semânticos ---------- */
+  --wall-sky: var(--ink-900);
+  --wall-sun: var(--ink-500);
+  --wall-2: var(--ink-850);
+  --wall-3: var(--ink-800);
+  --wall-4: var(--ink-700);
+  --wall-line: var(--ink-600);
+
+  --surface-tile: var(--gray-50);        /* widgets sobre o papel de parede */
+  --surface-window: var(--gray-0);       /* conteúdo de janela */
+  --surface-chrome: var(--gray-100);     /* barra de título, dock */
+  --surface-terminal: var(--ink-950);
+  --text: var(--gray-900);               /* 17,6:1 sobre tile */
+  --text-muted: var(--gray-500);         /* 6,3:1 sobre tile */
+  --text-on-dark: var(--mist-100);       /* 15,4:1 sobre o fundo */
+  --text-on-dark-muted: var(--mist-400); /* 7,2:1 sobre o fundo */
+  --accent: var(--cobalt-600);           /* só o que é clicável; 5,4:1 sobre tile */
+  --accent-hover: var(--cobalt-700);
+  --accent-on-dark: var(--cobalt-300);
+  --on-accent: var(--gray-0);
+  --status-ok: var(--green-600);
+  --status-ok-dark: var(--green-300);
+  --status-work: var(--amber-500);
+  --border: var(--gray-200);
+  --border-on-dark: rgba(233, 237, 244, .16);
+
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --size-xs: .8125rem;
+  --size-sm: .9375rem;
+  --size-md: 1.0625rem;
+  --size-lg: 1.375rem;
+  --size-xl: clamp(1.75rem, 2.6vw, 2.25rem);
+  --size-2xl: clamp(2.4rem, 4.4vw, 3.75rem);
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --radius-control: 10px;
+  --radius-window: 14px;
+  --radius-tile: 20px;
+  --radius-pill: 999px;
+  --shadow-window: 0 30px 80px -20px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
+  --shadow-tile: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 12px 30px -18px rgba(0, 0, 0, .6);
+
+  --motion-fast: 140ms;
+  --motion-base: 260ms;
+  --motion-window: 420ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.3, 1.4, .5, 1);
+}

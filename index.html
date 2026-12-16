@@ -1,566 +1,194 @@
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gabriel Benicio | Desenvolvedor Full Stack</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta name="claude:search" content="Portfólio de desenvolvedor full stack em forma de área de trabalho: um bento grid de widgets que abrem janelas arrastáveis, com terminal interativo, dock e abertura em estilo boot. Lembra um sistema operacional no navegador.">
+  <meta name="description" content="Gabriel Benicio, desenvolvedor full stack em João Pessoa. Java, Spring Boot, Python, Node.js, Angular, React e Rust.">
+  <meta property="og:title" content="Gabriel Benicio | Desenvolvedor Full Stack">
+  <meta property="og:image" content="assets/img/profile.jpg">
+  <meta name="theme-color" content="#0E1622">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1622'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='%23F4F6F9'/%3E%3Crect x='17' y='6' width='9' height='20' rx='2' fill='%236F8CFF'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2' fill='%23F4F6F9'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="bg-gray-50">
-    <header class="fixed w-full bg-white shadow-sm z-50">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold gradient-text">Gabriel Benicio</a>
-            <nav class="hidden md:flex space-x-8">
-                <a href="#home" class="nav-link active text-gray-800 font-medium" data-i18n data-pt="Início" data-en="Home">Início</a>
-                <a href="#about" class="nav-link text-gray-600 hover:text-gray-800 font-medium" data-i18n data-pt="Sobre" data-en="About">Sobre</a>
-                <a href="#experience" class="nav-link text-gray-600 hover:text-gray-800 font-medium" data-i18n data-pt="Experiência" data-en="Experience">Experiência</a>
-                <a href="#projects" class="nav-link text-gray-600 hover:text-gray-800 font-medium" data-i18n data-pt="Projetos" data-en="Projects">Projetos</a>
-                <a href="#contact" class="nav-link text-gray-600 hover:text-gray-800 font-medium" data-i18n data-pt="Contato" data-en="Contact">Contato</a>
-            </nav>
-            <button class="lang-toggle hidden md:inline-flex items-center justify-center"
-                data-i18n-attr="aria-label" data-pt-attr="Alternar idioma para inglês" data-en-attr="Switch language to Portuguese"
-                aria-label="Alternar idioma para inglês">
-                <span class="lang-toggle__track">
-                    <span class="lang-toggle__thumb">
-                        <span class="lang-toggle__text">PT</span>
-                    </span>
-                </span>
-            </button>
-            <button id="mobile-menu-button" class="md:hidden text-gray-700">
-                <i class="fas fa-bars text-xl"></i>
-            </button>
-        </div>
-        
-        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
-            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
-                <a href="#home" class="py-2 text-gray-800 font-medium border-b border-gray-100" data-i18n data-pt="Início" data-en="Home">Início</a>
-                <a href="#about" class="py-2 text-gray-600 hover:text-gray-800 font-medium border-b border-gray-100" data-i18n data-pt="Sobre" data-en="About">Sobre</a>
-                <a href="#experience" class="py-2 text-gray-600 hover:text-gray-800 font-medium border-b border-gray-100" data-i18n data-pt="Experiência" data-en="Experience">Experiência</a>
-                <a href="#projects" class="py-2 text-gray-600 hover:text-gray-800 font-medium border-b border-gray-100" data-i18n data-pt="Projetos" data-en="Projects">Projetos</a>
-                <a href="#contact" class="py-2 text-gray-600 hover:text-gray-800 font-medium" data-i18n data-pt="Contato" data-en="Contact">Contato</a>
-                <button class="lang-toggle mt-2 inline-flex items-center justify-center"
-                    data-i18n-attr="aria-label" data-pt-attr="Alternar idioma para inglês" data-en-attr="Switch language to Portuguese"
-                    aria-label="Alternar idioma para inglês">
-                    <span class="lang-toggle__track">
-                        <span class="lang-toggle__thumb">
-                            <span class="lang-toggle__text">PT</span>
-                        </span>
-                    </span>
-                </button>
-            </div>
-        </div>
-    </header>
+<body>
+  <!-- papel de parede em camadas (parallax) -->
+  <div class="wallpaper" aria-hidden="true">
+    <svg class="layer" data-depth="0.15" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><circle cx="1180" cy="330" r="120" fill="var(--wall-sun)"/></svg>
+    <svg class="layer" data-depth="0.35" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><path d="M0 560 C220 500 380 540 560 520 S900 470 1100 510 1400 480 1600 500 V900 H0Z" fill="var(--wall-2)"/></svg>
+    <svg class="layer" data-depth="0.6" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><path d="M0 640 H1600 V900 H0Z" fill="var(--wall-3)"/><path d="M0 640 H1600" stroke="var(--wall-line)" stroke-width="2"/></svg>
+    <svg class="layer" data-depth="1" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><path d="M0 760 C260 700 520 740 760 720 S1240 690 1600 730 V900 H0Z" fill="var(--wall-4)"/></svg>
+  </div>
 
-    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-r from-green-50 to-blue-50">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/2 mb-8 md:mb-0">
-                    <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4"><span data-i18n data-pt="Olá, eu sou " data-en="Hi, I'm ">Olá, eu sou </span><span class="gradient-text">Gabriel Benicio</span></h1>
-                    <h2 class="text-2xl md:text-3xl font-semibold text-gray-700 mb-6" data-i18n data-pt="Desenvolvedor Full Stack" data-en="Full Stack Developer">Desenvolvedor Full Stack</h2>
-                    <p class="text-gray-600 mb-8 max-w-lg" data-i18n data-pt="Foco em Node.js, Next.js e TypeScript, com experiência em sistemas corporativos em produção, pagamentos via Pix, autenticação, segurança e PostgreSQL." data-en="Focused on Node.js, Next.js, and TypeScript, with experience in production corporate systems, Pix payments, authentication, security, and PostgreSQL.">Foco em Node.js, Next.js e TypeScript, com experiência em sistemas corporativos em produção, pagamentos via Pix, autenticação, segurança e PostgreSQL.</p>
-                    <div class="flex space-x-4">
-                        <a href="#contact" class="gradient-bg text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition" data-i18n data-pt="Contate-me" data-en="Contact me">Contate-me</a>
-                        <a href="#projects" class="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition" data-i18n data-pt="Ver Projetos" data-en="View Projects">Ver Projetos</a>
-                    </div>
-                </div>
-                <div class="md:w-1/2 flex justify-center">
-                    <div class="relative">
-                        <div class="w-64 h-64 md:w-80 md:h-80 bg-gradient-to-br from-green-400 to-blue-500 rounded-full flex items-center justify-center">
-                            <div class="w-60 h-60 md:w-72 md:h-72 bg-white rounded-full overflow-hidden border-4 border-white shadow-xl">
-                                <img src="./assets/img/profile.jpg" alt="Gabriel Benicio" class="w-full h-full object-cover">
-                            </div>
-                        </div>
-                        <div class="absolute -bottom-4 -right-4 bg-white p-3 rounded-full shadow-lg">
-                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
-                                <i class="fas fa-code text-white text-xl"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="about" class="py-16 bg-white">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12"><span data-i18n data-pt="Sobre " data-en="About ">Sobre </span><span class="gradient-text" data-i18n data-pt="Mim" data-en="Me">Mim</span></h2>
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/3 mb-8 md:mb-0 flex justify-center">
-                    <div class="relative">
-                        <div class="w-48 h-48 md:w-64 md:h-64 bg-gradient-to-br from-green-400 to-blue-500 rounded-full flex items-center justify-center">
-                            <div class="w-44 h-44 md:w-60 md:h-60 bg-white rounded-full overflow-hidden border-4 border-white shadow-lg">
-                                <img src="./assets/img/profile.jpg" alt="Gabriel Benicio" class="w-full h-full object-cover">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="md:w-2/3 md:pl-12">
-                    <h3 class="text-2xl font-semibold text-gray-800 mb-4" data-i18n data-pt="Desenvolvedor Full Stack" data-en="Full Stack Developer">Desenvolvedor Full Stack</h3>
-                    <p class="text-gray-600 mb-6" data-i18n data-pt="Atuo com Node.js, Next.js, TypeScript e PostgreSQL em sistemas corporativos em produção. Tenho experiência com autenticação, RBAC, criptografia (LGPD), automação de deploy com Docker e testes automatizados para fluxos críticos." data-en="I work with Node.js, Next.js, TypeScript, and PostgreSQL in production corporate systems. I have experience with authentication, RBAC, encryption (LGPD), Docker-based deploy automation, and automated tests for critical flows.">Atuo com Node.js, Next.js, TypeScript e PostgreSQL em sistemas corporativos em produção. Tenho experiência com autenticação, RBAC, criptografia (LGPD), automação de deploy com Docker e testes automatizados para fluxos críticos.</p>
-                    
-                    <div class="mb-8">
-                        <h4 class="text-xl font-semibold text-gray-800 mb-4" data-i18n data-pt="Informações Pessoais" data-en="Personal Info">Informações Pessoais</h4>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="flex items-center">
-                                <i class="fas fa-envelope text-green-500 mr-3"></i>
-                                <span class="text-gray-600">bncgabriel.dev@gmail.com</span>
-                            </div>
-                            <div class="flex items-center">
-                                <i class="fas fa-link text-blue-500 mr-3"></i>
-                                <span class="text-gray-600">portfolio-gabriel-benicio.vercel.app</span>
-                            </div>
-                            <div class="flex items-center">
-                                <i class="fas fa-map-marker-alt text-green-500 mr-3"></i>
-                                <span class="text-gray-600" data-i18n data-pt="João Pessoa, Paraíba, Brasil" data-en="João Pessoa, Paraíba, Brazil">João Pessoa, Paraíba, Brasil</span>
-                            </div>
-                            <div class="flex items-center">
-                                <i class="fas fa-globe text-blue-500 mr-3"></i>
-                                <span class="text-gray-600" data-i18n data-pt="Disponível para trabalho remoto" data-en="Available for remote work">Disponível para trabalho remoto</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="flex space-x-4">
-                        <a href="https://linkedin.com/in/gabriel-benicioo" target="_blank" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition flex items-center">
-                            <i class="fab fa-linkedin-in mr-2"></i> LinkedIn
-                        </a>
-                        <a href="https://github.com/bncgabriel" target="_blank" class="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-900 transition flex items-center">
-                            <i class="fab fa-github mr-2"></i> GitHub
-                        </a>
-
-                        <a href="/assets/docs/CV_Gabriel_Benicio.pdf"
-                            class="doc-trigger gradient-bg text-white px-6 py-3 rounded-lg font-medium flex items-center hover:opacity-90 transition shadow">
-                            <i class="fas fa-eye mr-2"></i> <span data-i18n data-pt="Ver Currículo" data-en="View Resume">Ver Currículo</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-16">
-                <h3 class="text-2xl font-semibold text-center text-gray-800 mb-8"><span data-i18n data-pt="Minhas " data-en="My ">Minhas </span><span class="gradient-text" data-i18n data-pt="Habilidades" data-en="Skills">Habilidades</span></h3>
-                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                    <div class="skill-badge bg-green-50 border border-green-100 rounded-lg p-4 flex flex-col items-center">
-                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mb-3">
-                            <i class="fab fa-node-js text-white text-xl"></i>
-                        </div>
-                        <span class="font-medium text-gray-700">Node.js</span>
-                    </div>
-                    <div class="skill-badge bg-blue-50 border border-blue-100 rounded-lg p-4 flex flex-col items-center">
-                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mb-3">
-                            <i class="fas fa-code text-white text-xl"></i>
-                        </div>
-                        <span class="font-medium text-gray-700">TypeScript</span>
-                    </div>
-                    <div class="skill-badge bg-green-50 border border-green-100 rounded-lg p-4 flex flex-col items-center">
-                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mb-3">
-                            <i class="fas fa-layer-group text-white text-xl"></i>
-                        </div>
-                        <span class="font-medium text-gray-700">Next.js</span>
-                    </div>
-                    <div class="skill-badge bg-blue-50 border border-blue-100 rounded-lg p-4 flex flex-col items-center">
-                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mb-3">
-                            <i class="fas fa-database text-white text-xl"></i>
-                        </div>
-                        <span class="font-medium text-gray-700">PostgreSQL</span>
-                    </div>
-                    <div class="skill-badge bg-green-50 border border-green-100 rounded-lg p-4 flex flex-col items-center">
-                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mb-3">
-                            <i class="fab fa-docker text-white text-xl"></i>
-                        </div>
-                        <span class="font-medium text-gray-700">Docker</span>
-                    </div>
-                    <div class="skill-badge bg-blue-50 border border-blue-100 rounded-lg p-4 flex flex-col items-center">
-                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mb-3">
-                            <i class="fab fa-linux text-white text-xl"></i>
-                        </div>
-                        <span class="font-medium text-gray-700">Linux</span>
-                    </div>
-                    <div class="skill-badge bg-green-50 border border-green-100 rounded-lg p-4 flex flex-col items-center">
-                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mb-3">
-                            <i class="fas fa-lock text-white text-xl"></i>
-                        </div>
-                        <span class="font-medium text-gray-700">Auth & RBAC</span>
-                    </div>
-                    <div class="skill-badge bg-blue-50 border border-blue-100 rounded-lg p-4 flex flex-col items-center">
-                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mb-3">
-                            <i class="fas fa-shield-alt text-white text-xl"></i>
-                        </div>
-                        <span class="font-medium text-gray-700" data-i18n data-pt="Criptografia & LGPD" data-en="Encryption & LGPD">Criptografia & LGPD</span>
-                    </div>
-                    <div class="skill-badge bg-green-50 border border-green-100 rounded-lg p-4 flex flex-col items-center">
-                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mb-3">
-                            <i class="fas fa-project-diagram text-white text-xl"></i>
-                        </div>
-                        <span class="font-medium text-gray-700">WebSocket</span>
-                    </div>
-                    <div class="skill-badge bg-blue-50 border border-blue-100 rounded-lg p-4 flex flex-col items-center">
-                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mb-3">
-                            <i class="fas fa-terminal text-white text-xl"></i>
-                        </div>
-                        <span class="font-medium text-gray-700">Shell Script</span>
-                    </div>
-                    <div class="skill-badge bg-green-50 border border-green-100 rounded-lg p-4 flex flex-col items-center">
-                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mb-3">
-                            <i class="fas fa-code-branch text-white text-xl"></i>
-                        </div>
-                        <span class="font-medium text-gray-700">Git & SSH</span>
-                    </div>
-                    <div class="skill-badge bg-blue-50 border border-blue-100 rounded-lg p-4 flex flex-col items-center">
-                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mb-3">
-                            <i class="fas fa-clipboard-check text-white text-xl"></i>
-                        </div>
-                        <span class="font-medium text-gray-700" data-i18n data-pt="Testes Automatizados" data-en="Automated Tests">Testes Automatizados</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="py-16 bg-gray-50">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12"><span data-i18n data-pt="Minha " data-en="My ">Minha </span><span class="gradient-text" data-i18n data-pt="Jornada" data-en="Journey">Jornada</span></h2>
-            
-            <div class="max-w-3xl mx-auto">
-
-                <div class="mb-12">
-                    <div class="flex items-start">
-                        <div class="experiences">
-                            <i class="fas fa-laptop-code text-green-500 text-xl"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h3 class="text-xl font-semibold text-gray-800" data-i18n data-pt="Estagiário de Engenharia de Software" data-en="Software Engineering Intern">Estagiário de Engenharia de Software</h3>
-                            <div class="flex flex-col sm:flex-row sm:items-center text-gray-600 mb-2">
-                                <span class="font-medium">Companhia Brasileira de Trens Urbanos (CBTU)</span>
-                                <span class="hidden sm:block sm:mx-2">•</span>
-                                <span data-i18n data-pt="Setembro 2025 - Atual" data-en="September 2025 - Present">Setembro 2025 - Atual</span>
-                            </div>
-                            <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                <li data-i18n data-pt="Responsável técnico por sistema de pagamentos via Pix em produção" data-en="Technical owner of a production Pix payment system">Responsável técnico por sistema de pagamentos via Pix em produção</li>
-                                <li data-i18n data-pt="Conciliação de pagamentos com balanço diário e monitoramento de pendências" data-en="Payment reconciliation with daily balance and pending monitoring">Conciliação de pagamentos com balanço diário e monitoramento de pendências</li>
-                                <li data-i18n data-pt="Idempotência para evitar duplicidade de pagamentos com testes automatizados (HTTP 409)" data-en="Idempotency to prevent duplicate payments with automated tests (HTTP 409)">Idempotência para evitar duplicidade de pagamentos com testes automatizados (HTTP 409)</li>
-                                <li data-i18n data-pt="Autenticação e RBAC no sistema de gratuidades, com auditoria e trilha de alterações" data-en="Authentication and RBAC in the gratuities system, with auditing and change trail">Autenticação e RBAC no sistema de gratuidades, com auditoria e trilha de alterações</li>
-                                <li data-i18n data-pt="Proteção de dados sensíveis com criptografia e práticas alinhadas à LGPD" data-en="Sensitive data protection with encryption and LGPD-aligned practices">Proteção de dados sensíveis com criptografia e práticas alinhadas à LGPD</li>
-                                <li data-i18n data-pt="Automação de deploy com Docker via scripts para ambientes dev e prod" data-en="Docker deploy automation via scripts for dev and prod environments">Automação de deploy com Docker via scripts para ambientes dev e prod</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-12">
-                    <div class="flex items-start">
-                        <div class="experiences">
-                            <i class="fas fa-network-wired text-blue-500 text-xl"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h3 class="text-xl font-semibold text-gray-800" data-i18n data-pt="Estagiário de Infraestrutura e Redes" data-en="Infrastructure and Networks Intern">Estagiário de Infraestrutura e Redes</h3>
-                            <div class="flex flex-col sm:flex-row sm:items-center text-gray-600 mb-2">
-                                <span class="font-medium">Vox Tecnologia</span>
-                                <span class="hidden sm:block sm:mx-2">•</span>
-                                <span data-i18n data-pt="Fevereiro 2025 - Setembro 2025" data-en="February 2025 - September 2025">Fevereiro 2025 - Setembro 2025</span>
-                            </div>
-                            <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                <li data-i18n data-pt="Suporte técnico a usuários e equipes de desenvolvimento (remoto e presencial)" data-en="Technical support for users and development teams (remote and on-site)">Suporte técnico a usuários e equipes de desenvolvimento (remoto e presencial)</li>
-                                <li data-i18n data-pt="Administração básica de servidores Linux e rotinas operacionais" data-en="Basic Linux server administration and operational routines">Administração básica de servidores Linux e rotinas operacionais</li>
-                                <li data-i18n data-pt="Automação de tarefas com Shell Script e gerenciamento remoto via SSH" data-en="Task automation with Shell Script and remote management via SSH">Automação de tarefas com Shell Script e gerenciamento remoto via SSH</li>
-                                <li data-i18n data-pt="Operação de máquinas virtuais (VMware) e apoio a ambientes com containers" data-en="Virtual machine operation (VMware) and support for container environments">Operação de máquinas virtuais (VMware) e apoio a ambientes com containers</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-12">
-                    <div class="flex items-start">
-                        <div class="experiences">
-                            <i class="fas fa-users-cog text-green-500 text-xl"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h3 class="text-xl font-semibold text-gray-800" data-i18n data-pt="Presidente da Comissão de Projetos e Extensão" data-en="President of the Projects and Extension Committee">Presidente da Comissão de Projetos e Extensão</h3>
-                            <div class="flex flex-col sm:flex-row sm:items-center text-gray-600 mb-2">
-                                <span class="font-medium">LATIM - UNIESP</span>
-                                <span class="hidden sm:block sm:mx-2">•</span>
-                                <span data-i18n data-pt="Janeiro 2025 - Junho 2025" data-en="January 2025 - June 2025">Janeiro 2025 - Junho 2025</span>
-                            </div>
-                            <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                <li data-i18n data-pt="Liderança técnica de equipes multidisciplinares em projetos acadêmicos" data-en="Technical leadership of multidisciplinary teams in academic projects">Liderança técnica de equipes multidisciplinares em projetos acadêmicos</li>
-                                <li data-i18n data-pt="Levantamento de requisitos, arquitetura inicial e organização de prazos" data-en="Requirements gathering, initial architecture, and timeline organization">Levantamento de requisitos, arquitetura inicial e organização de prazos</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-12">
-                    <div class="flex items-start">
-                        <div class="experiences">
-                            <i class="fas fa-database text-blue-500 text-xl"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h3 class="text-xl font-semibold text-gray-800" data-i18n data-pt="Monitor de Banco de Dados" data-en="Database Monitor">Monitor de Banco de Dados</h3>
-                            <div class="flex flex-col sm:flex-row sm:items-center text-gray-600 mb-2">
-                                <span class="font-medium">LATIM - UNIESP</span>
-                                <span class="hidden sm:block sm:mx-2">•</span>
-                                <span data-i18n data-pt="Abril 2024 - Janeiro 2025" data-en="April 2024 - January 2025">Abril 2024 - Janeiro 2025</span>
-                            </div>
-                            <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                <li data-i18n data-pt="Aulas práticas de SQL e PostgreSQL, normalização e modelagem de dados" data-en="Hands-on SQL and PostgreSQL classes, normalization and data modeling">Aulas práticas de SQL e PostgreSQL, normalização e modelagem de dados</li>
-                                <li data-i18n data-pt="Suporte aos alunos na resolução e validação de consultas e exercícios" data-en="Support for students in solving and validating queries and exercises">Suporte aos alunos na resolução e validação de consultas e exercícios</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                
-                <div>
-                    <h3 class="text-2xl font-semibold text-center text-gray-800 mb-8"><span data-i18n data-pt="Formação " data-en="Academic ">Formação </span><span class="gradient-text" data-i18n data-pt="Acadêmica" data-en="Education">Acadêmica</span></h3>
-                    
-                    <div class="flex items-start mb-6">
-                        <div class="experiences">
-                            <i class="fas fa-graduation-cap text-green-500 text-xl"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h4 class="text-lg font-semibold text-gray-800" data-i18n data-pt="Tecnólogo em Sistemas para Internet" data-en="Technologist in Internet Systems">Tecnólogo em Sistemas para Internet</h4>
-                            <div class="flex flex-col sm:flex-row sm:items-center text-gray-600 mb-2">
-                                <span class="font-medium">UNIESP Centro Universitário</span>
-                                <span class="hidden sm:block sm:mx-2">•</span>
-                                <span>2021 - 2024</span>
-                            </div>
-                            <p class="text-gray-600" data-i18n data-pt="Projetos: APIs REST com Spring Boot e PostgreSQL" data-en="Projects: REST APIs with Spring Boot and PostgreSQL">Projetos: APIs REST com Spring Boot e PostgreSQL</p>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-start">
-                        <div class="experiences">
-                            <i class="fas fa-graduation-cap text-blue-500 text-xl"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h4 class="text-lg font-semibold text-gray-800" data-i18n data-pt="Bacharelado em Sistemas de Informação" data-en="B.Sc. in Information Systems">Bacharelado em Sistemas de Informação</h4>
-                            <div class="flex flex-col sm:flex-row sm:items-center text-gray-600 mb-2">
-                                <span class="font-medium">UNIESP Centro Universitário</span>
-                                <span class="hidden sm:block sm:mx-2">•</span>
-                                <span data-i18n data-pt="2025 - conclusão prevista: Junho/2026" data-en="2025 - expected completion: June/2026">2025 - conclusão prevista: Junho/2026</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="py-16 bg-white">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12"><span data-i18n data-pt="Meus " data-en="My ">Meus </span><span class="gradient-text" data-i18n data-pt="Projetos" data-en="Projects">Projetos</span></h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-                <div class="project-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
-                    <div class="h-48 bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center">
-                        <i class="fas fa-paw text-white text-6xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-i18n data-pt="API de Gestão de Petshop" data-en="Petshop Management API">API de Gestão de Petshop</h3>
-                        <p class="text-gray-600 mb-4" data-i18n data-pt="Desenvolvimento completo com Java 17 e Spring Boot 3, incluindo autenticação JWT e testes unitários." data-en="End-to-end development with Java 17 and Spring Boot 3, including JWT authentication and unit tests.">Desenvolvimento completo com Java 17 e Spring Boot 3, incluindo autenticação JWT e testes unitários.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full">Java</span>
-                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Spring Boot</span>
-                            <span class="bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full">JWT</span>
-                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">PostgreSQL</span>
-                        </div>
-                        <div class="flex space-x-3">
-                            <a href="https://github.com/bncgabriel/PetshopAPI" class="text-blue-500 hover:text-blue-700 font-medium flex items-center">
-                                <i class="fas fa-code mr-2"></i> <span data-i18n data-pt="Código" data-en="Code">Código</span>
-                            </a>
-                            <a href="#" class="text-green-500 hover:text-green-700 font-medium flex items-center">
-                                <i class="fas fa-external-link-alt mr-2"></i> <span data-i18n data-pt="Demo" data-en="Demo">Demo</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
-                    <div class="h-48 bg-gradient-to-r from-blue-400 to-green-500 flex items-center justify-center">
-                        <i class="fas fa-truck text-white text-6xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold text-gray-800 mb-2" data-i18n data-pt="API de Gestão de Cargas (SmartlogAPI)" data-en="Cargo Management API (SmartlogAPI)">API de Gestão de Cargas (SmartlogAPI)</h3>
-                        <p class="text-gray-600 mb-4" data-i18n data-pt="FastAPI com Python e SQLAlchemy para gestão de dados logísticos, com containerização Docker." data-en="FastAPI with Python and SQLAlchemy for logistics data management, with Docker containerization.">FastAPI com Python e SQLAlchemy para gestão de dados logísticos, com containerização Docker.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full">Python</span>
-                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">FastAPI</span>
-                            <span class="bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full">SQLAlchemy</span>
-                            <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Docker</span>
-                        </div>
-                        <div class="flex space-x-3">
-                            <a href="https://github.com/bncgabriel/SmartLog-API" class="text-blue-500 hover:text-blue-700 font-medium flex items-center">
-                                <i class="fas fa-code mr-2"></i> <span data-i18n data-pt="Código" data-en="Code">Código</span>
-                            </a>
-                            <a href="#" class="text-green-500 hover:text-green-700 font-medium flex items-center">
-                                <i class="fas fa-external-link-alt mr-2"></i> <span data-i18n data-pt="Demo" data-en="Demo">Demo</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-16 bg-gray-50">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12"><span data-i18n data-pt="Minhas " data-en="My ">Minhas </span><span class="gradient-text" data-i18n data-pt="Certificações" data-en="Certifications">Certificações</span></h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-                <div class="bg-white rounded-lg shadow-md p-6 border border-gray-100">
-                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-4 mx-auto">
-                        <i class="fas fa-scroll text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-center text-gray-800 mb-2">Scrum Fundamentals Certified (SFC)</h3>
-                    <p class="text-gray-600 text-center mb-4">VMEdu | 2023</p>
-
-                    <a href="assets/certifications/Scrum_Fundamentals_Certified.pdf"
-                       class="doc-trigger mt-auto gradient-bg text-white px-4 py-2 rounded-lg font-medium flex items-center justify-center hover:opacity-90 transition shadow">
-                        <i class="fas fa-eye mr-2"></i> <span data-i18n data-pt="Ver certificado" data-en="View certificate">Ver certificado</span>
-                    </a>
-                </div>
-
-                <div class="bg-white rounded-lg shadow-md p-6 border border-gray-100">
-                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-4 mx-auto">
-                        <i class="fas fa-rocket text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-center text-gray-800 mb-2">DevOps & Agile Culture</h3>
-                    <p class="text-gray-600 text-center mb-4">FIAP Nano Courses | 2024</p>
-
-                    <a href="assets/certifications/DevOps_Agile_Culture.png"
-                       class="doc-trigger mt-auto gradient-bg text-white px-4 py-2 rounded-lg font-medium flex items-center justify-center hover:opacity-90 transition shadow">
-                        <i class="fas fa-eye mr-2"></i> <span data-i18n data-pt="Ver certificado" data-en="View certificate">Ver certificado</span>
-                    </a>
-                </div>
-
-                <div class="bg-white rounded-lg shadow-md p-6 border border-gray-100">
-                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mb-4 mx-auto">
-                        <i class="fas fa-user-check text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-center text-gray-800 mb-2">User Experience</h3>
-                    <p class="text-gray-600 text-center mb-4">FIAP Nano Courses | 2024</p>
-
-                    <a href="assets/certifications/User_Experience.png"
-                       class="doc-trigger mt-auto gradient-bg text-white px-4 py-2 rounded-lg font-medium flex items-center justify-center hover:opacity-90 transition shadow">
-                        <i class="fas fa-eye mr-2"></i> <span data-i18n data-pt="Ver certificado" data-en="View certificate">Ver certificado</span>
-                    </a>
-                </div>
-
-                <div class="bg-white rounded-lg shadow-md p-6 border border-gray-100">
-                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-4 mx-auto">
-                        <i class="fas fa-vial text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-center text-gray-800 mb-2" data-i18n data-pt="Programa de Ambiente de Teste" data-en="Test Environment Program">Programa de Ambiente de Teste</h3>
-                    <p class="text-gray-600 text-center mb-4">SIN Comunicação | 2024</p>
-
-                    <a href="assets/certifications/Ambiente_de_Teste_de_Software.png"
-                       class="doc-trigger mt-auto gradient-bg text-white px-4 py-2 rounded-lg font-medium flex items-center justify-center hover:opacity-90 transition shadow">
-                        <i class="fas fa-eye mr-2"></i> <span data-i18n data-pt="Ver certificado" data-en="View certificate">Ver certificado</span>
-                    </a>
-                </div>
-
-                <div class="bg-white rounded-lg shadow-md p-6 border border-gray-100">
-                    <div class="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center mb-4 mx-auto">
-                        <i class="fas fa-leaf text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-center text-gray-800 mb-2">Spring Framework Essentials</h3>
-                    <p class="text-gray-600 text-center mb-4">Spring Academy | 2025</p>
-                </div>
-
-                <div class="bg-white rounded-lg shadow-md p-6 border border-gray-100">
-                    <div class="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center mb-4 mx-auto">
-                        <i class="fas fa-leaf text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-center text-gray-800 mb-2">Spring Boot</h3>
-                    <p class="text-gray-600 text-center mb-4">Spring Academy | 2025</p>
-                </div>
-
-                <div class="bg-white rounded-lg shadow-md p-6 border border-gray-100">
-                    <div class="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center mb-4 mx-auto">
-                        <i class="fas fa-leaf text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-center text-gray-800 mb-2" data-i18n data-pt="REST API com Spring Boot" data-en="REST API with Spring Boot">REST API com Spring Boot</h3>
-                    <p class="text-gray-600 text-center mb-4">Spring | 2025</p>
-                </div>
-
-                <div class="bg-white rounded-lg shadow-md p-6 border border-gray-100">
-                    <div class="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center mb-4 mx-auto">
-                        <i class="fas fa-leaf text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-center text-gray-800 mb-2">Spring Professional Learning Path</h3>
-                    <p class="text-gray-600 text-center mb-4">Spring Academy | 2025</p>
-                </div>
-            </div>
-        </div>
-    </section>
-        
-    <section id="contact" class="py-16 bg-gradient-to-r from-green-50 to-blue-50">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12"><span data-i18n data-pt="Entre em " data-en="Get in ">Entre em </span><span class="gradient-text" data-i18n data-pt="Contato" data-en="Touch">Contato</span></h2>
-            
-            <div class="max-w-3xl mx-auto">
-                <div class="gradient-bg rounded-xl shadow-lg p-8 text-white">
-                    <h3 class="text-2xl font-semibold mb-4" data-i18n data-pt="Informações de Contato" data-en="Contact Information">Informações de Contato</h3>
-                    <div class="space-y-4 mb-6">
-                        <div class="flex items-start">
-                            <i class="fas fa-envelope mt-1 mr-4"></i>
-                            <div>
-                                <h4 class="font-medium" data-i18n data-pt="Email" data-en="Email">Email</h4>
-                                <p>bncgabriel.dev@gmail.com</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <i class="fas fa-map-marker-alt mt-1 mr-4"></i>
-                            <div>
-                                <h4 class="font-medium" data-i18n data-pt="Localização" data-en="Location">Localização</h4>
-                                <p data-i18n data-pt="João Pessoa, Paraíba, Brasil" data-en="João Pessoa, Paraíba, Brazil">João Pessoa, Paraíba, Brasil</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex space-x-4">
-                        <a href="https://linkedin.com/in/gabriel-benicioo" target="_blank" class="w-10 h-10 bg-white text-blue-600 rounded-full flex items-center justify-center hover:bg-blue-50 transition">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://github.com/bncgabriel" target="_blank" class="w-10 h-10 bg-white text-gray-800 rounded-full flex items-center justify-center hover:bg-gray-100 transition">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://wa.me/5583996629399?text=Ol%C3%A1%2C%20vi%20seu%20portf%C3%B3lio%20e%20decidi%20entrar%20em%20contato%2C%20me%20chamo%20%5BSeu%20Nome%5D" target="_blank" class="w-10 h-10 bg-white text-green-600 rounded-full flex items-center justify-center hover:bg-green-50 transition" aria-label="WhatsApp">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-gray-800 text-white py-8">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-4 md:mb-0">
-                    <a href="#" class="text-2xl font-bold gradient-text">Gabriel Benicio</a>
-                    <p class="text-gray-400 mt-2" data-i18n data-pt="Desenvolvedor Full Stack" data-en="Full Stack Developer">Desenvolvedor Full Stack</p>
-                </div>
-                <div class="flex space-x-6">
-                    <a href="#home" class="text-gray-400 hover:text-white transition" data-i18n data-pt="Início" data-en="Home">Início</a>
-                    <a href="#about" class="text-gray-400 hover:text-white transition" data-i18n data-pt="Sobre" data-en="About">Sobre</a>
-                    <a href="#experience" class="text-gray-400 hover:text-white transition" data-i18n data-pt="Experiência" data-en="Experience">Experiência</a>
-                    <a href="#projects" class="text-gray-400 hover:text-white transition" data-i18n data-pt="Projetos" data-en="Projects">Projetos</a>
-                    <a href="#contact" class="text-gray-400 hover:text-white transition" data-i18n data-pt="Contato" data-en="Contact">Contato</a>
-                </div>
-            </div>
-            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
-                <p data-i18n data-pt="© 2026 Gabriel Benicio. Todos os direitos reservados." data-en="© 2026 Gabriel Benicio. All rights reserved.">© 2026 Gabriel Benicio. Todos os direitos reservados.</p>
-            </div>
-        </div>
-    </footer>
-
-    <div id="doc-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-        <button id="doc-close-right" class="absolute right-4 top-4 rounded-full bg-white/70 px-3 py-2 text-gray-800 shadow-lg backdrop-blur-md hover:bg-white" data-i18n-attr="aria-label" data-pt-attr="Fechar visualização" data-en-attr="Close preview" aria-label="Fechar visualização">
-            <i class="fas fa-times"></i>
-        </button>
-        <div class="w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl">
-            <div id="doc-modal-content" class="flex h-[80vh] w-full items-center justify-center bg-white"></div>
-        </div>
+  <!-- abertura -->
+  <div id="boot" class="boot" aria-hidden="true">
+    <div class="boot__panel">
+      <p class="boot__title">gabriel-os 2026.12</p>
+      <ol class="boot__log" id="boot-log"></ol>
+      <div class="boot__bar"><span id="boot-bar"></span></div>
     </div>
+    <button type="button" class="boot__skip" id="boot-skip" data-i18n data-pt="Pular" data-en="Skip">Pular</button>
+  </div>
 
-    <script src="assets/js/main.js"></script>
+  <a class="skip-link" href="#desktop" data-i18n data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+
+  <!-- barra superior -->
+  <header class="topbar">
+    <a class="topbar__brand" href="#" data-cursor="início" data-app-home>Gabriel Benicio</a>
+    <span class="topbar__role" data-i18n data-pt="Desenvolvedor full stack" data-en="Full stack developer">Desenvolvedor full stack</span>
+    <time class="topbar__clock" id="clock">--:--</time>
+    <label class="topbar__layout"><span class="sr-only" data-i18n data-pt="Layout" data-en="Layout">Layout</span>
+      <select id="layout" data-cursor="layout">
+        <option value="bento">Bento</option>
+        <option value="readme">README</option>
+        <option value="explorador" data-i18n data-pt="Explorador" data-en="Explorer">Explorador</option>
+        <option value="dividido" data-i18n data-pt="Dividido" data-en="Split">Dividido</option>
+      </select>
+    </label>
+    <span class="topbar__status"><span class="dot dot--ok"></span><span data-i18n data-pt="Disponível para projetos" data-en="Open to projects">Disponível para projetos</span></span>
+    <button type="button" class="topbar__lang" id="lang" aria-label="Switch to English" data-cursor="idioma">EN</button>
+  </header>
+
+  <main id="desktop" class="desktop" aria-label="Área de trabalho">
+    <h1 class="sr-only">Gabriel Benicio, desenvolvedor full stack</h1>
+
+    <!-- você -->
+    <section class="tile tile--hero" style="--i:0">
+      <img class="tile__avatar" src="assets/img/profile.jpg" alt="Foto de Gabriel Benicio" width="88" height="88">
+      <p class="tile__hello" data-i18n data-pt="Olá, eu sou" data-en="Hi, I'm">Olá, eu sou</p>
+      <p class="tile__name">Gabriel Benicio</p>
+      <p class="tile__lead" data-i18n data-pt="Desenvolvedor full stack. Construo sistemas que rodam em produção, do banco de dados à interface." data-en="Full stack developer. I build systems that run in production, from the database to the interface.">Desenvolvedor full stack. Construo sistemas que rodam em produção, do banco de dados à interface.</p>
+      <ul class="hero-stats" aria-label="Resumo">
+        <li><strong>7</strong> <span data-i18n data-pt="projetos" data-en="projects">projetos</span></li>
+        <li><strong>4</strong> <span data-i18n data-pt="experiências" data-en="roles">experiências</span></li>
+        <li><strong>5</strong> <span data-i18n data-pt="certificações" data-en="certifications">certificações</span></li>
+        <li><strong>2021</strong> <span data-i18n data-pt="primeiro commit" data-en="first commit">primeiro commit</span></li>
+      </ul>
+      <div class="button-row">
+        <button type="button" class="button button--primary" data-open="sobre" data-cursor="abrir" data-i18n data-pt="Sobre mim" data-en="About me">Sobre mim</button>
+        <button type="button" class="button" data-open="terminal" data-cursor="abrir" data-i18n data-pt="Abrir terminal" data-en="Open terminal">Abrir terminal</button>
+        <button type="button" class="button" data-open="doc" data-doc="cv" data-cursor="abrir" data-i18n data-pt="Currículo" data-en="Résumé">Currículo</button>
+      </div>
+    </section>
+
+    <!-- agora -->
+    <button type="button" class="tile tile--now" data-open="trajetoria" data-cursor="abrir" style="--i:1">
+      <span class="tile__label"><span class="dot dot--ok"></span><span data-i18n data-pt="Cargo" data-en="Role">Cargo</span></span>
+      <span class="tile__big" data-i18n data-pt="Dev Júnior I" data-en="Junior Dev I">Dev Júnior I</span>
+      <span class="tile__text" data-i18n data-pt="Egen Tech, sistemas de gestão de obras públicas" data-en="Egen Tech, public works management systems">Egen Tech, sistemas de gestão de obras públicas</span>
+    </button>
+
+    <!-- terminal -->
+    <button type="button" class="tile tile--term" data-open="terminal" data-cursor="digitar" style="--i:2">
+      <span class="tile__label tile__label--dark">terminal</span>
+      <span class="mini-term" id="mini-term" aria-hidden="true"></span>
+      <span class="sr-only" data-i18n data-pt="Abrir terminal interativo" data-en="Open interactive terminal">Abrir terminal interativo</span>
+    </button>
+
+    <!-- stack -->
+    <button type="button" class="tile tile--stack" data-open="stack" data-cursor="abrir" style="--i:3">
+      <span class="tile__label">Stack</span>
+      <span class="chips"><span>Angular</span><span>React</span><span>Spring</span><span>Node</span><span>Python</span><span>Postgres</span><span>Docker</span><span>Rust</span></span>
+    </button>
+
+    <!-- R&R -->
+    <button type="button" class="tile tile--project tile--rr" data-open="rr" data-cursor="abrir" style="--i:4">
+      <span class="tile__cover" data-cover="rr"></span>
+      <span class="tile__body">
+        <span class="tile__label"><span class="dot dot--work"></span><span data-i18n data-pt="Full stack, código privado" data-en="Full stack, private code">Full stack, código privado</span></span>
+        <span class="tile__big">R&amp;R</span>
+        <span class="tile__text" data-i18n data-pt="E-commerce de moda com checkout, estoque, compras, notas fiscais e painel de gestão." data-en="Fashion e-commerce with checkout, stock, purchasing, invoices and a management dashboard.">E-commerce de moda com checkout, estoque, compras, notas fiscais e painel de gestão.</span>
+      </span>
+    </button>
+
+    <!-- Arauto -->
+    <button type="button" class="tile tile--project tile--arauto" data-open="arauto" data-cursor="abrir" style="--i:5">
+      <span class="tile__cover" data-cover="arauto"></span>
+      <span class="tile__body">
+        <span class="tile__label"><span class="dot dot--work"></span><span data-i18n data-pt="Desktop, em desenvolvimento" data-en="Desktop, in development">Desktop, em desenvolvimento</span></span>
+        <span class="tile__big">Arauto</span>
+        <span class="tile__text" data-i18n data-pt="Cliente Git desktop em Rust e Angular, com GitHub e GitLab." data-en="Desktop Git client in Rust and Angular, with GitHub and GitLab.">Cliente Git desktop em Rust e Angular, com GitHub e GitLab.</span>
+      </span>
+    </button>
+
+    <!-- DivideAi -->
+    <button type="button" class="tile tile--project tile--divide" data-open="divideai" data-cursor="abrir" style="--i:6">
+      <span class="tile__cover" data-cover="divideai"></span>
+      <span class="tile__body">
+        <span class="tile__label"><span class="dot dot--ok"></span>Full stack</span>
+        <span class="tile__big">DivideAi</span>
+        <span class="tile__text" data-i18n data-pt="Divide despesas em grupo e calcula o menor número de transferências." data-en="Splits group expenses and works out the fewest transfers.">Divide despesas em grupo e calcula o menor número de transferências.</span>
+      </span>
+    </button>
+
+    <!-- Clipboard -->
+    <button type="button" class="tile tile--clip" data-open="clipboard" data-cursor="abrir" style="--i:7">
+      <span class="tile__label" data-i18n data-pt="Extensão GNOME" data-en="GNOME extension">Extensão GNOME</span>
+      <span class="tile__shot"><img src="assets/img/clipboard-popup.png" alt="" width="392" height="472"></span>
+      <span class="tile__big tile__big--sm">Clipboard History Popup</span>
+    </button>
+
+    <button type="button" class="tile tile--small tile--caixa" data-open="lastro" data-cursor="abrir" style="--i:8">
+      <span class="tile__cover" data-cover="lastro" data-size="sm"></span>
+      <span class="tile__label" data-i18n data-pt="Android, código privado" data-en="Android, private code">Android, código privado</span>
+      <span class="tile__big tile__big--sm">Lastro</span>
+    </button>
+
+    <button type="button" class="tile tile--small tile--oficina" data-open="oficina" data-cursor="abrir" style="--i:9">
+      <span class="tile__cover" data-cover="oficina" data-size="sm"></span>
+      <span class="tile__label" data-i18n data-pt="Full stack, código privado" data-en="Full stack, private code">Full stack, código privado</span>
+      <span class="tile__big tile__big--sm">Mecano Software</span>
+    </button>
+
+    <!-- trajetória -->
+    <button type="button" class="tile tile--path" data-open="trajetoria" data-cursor="abrir" style="--i:10">
+      <span class="tile__label" data-i18n data-pt="Trajetória" data-en="Journey">Trajetória</span>
+      <span class="path-line" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i></span>
+      <span class="tile__text">UNIESP → Vox → CBTU → Egen Tech</span>
+    </button>
+
+    <!-- contato -->
+    <button type="button" class="tile tile--contact" data-open="contato" data-cursor="abrir" style="--i:11">
+      <span class="tile__label"><span class="dot dot--ok"></span><span data-i18n data-pt="Contato, disponível para projetos" data-en="Contact, open to projects">Contato, disponível para projetos</span></span>
+      <span class="tile__big" data-i18n data-pt="Vamos conversar" data-en="Let's talk">Vamos conversar</span>
+      <span class="contact-tile__right">
+        <span class="tile__text tile__mono">bncgabriel.dev@gmail.com</span>
+        <span class="contact-tile__chips"><span data-i18n data-pt="Vaga full stack" data-en="Full stack role">Vaga full stack</span><span data-i18n data-pt="Projeto freelance" data-en="Freelance project">Projeto freelance</span><span>LinkedIn</span><span>GitHub</span></span>
+      </span>
+    </button>
+
+    <!-- mais projetos -->
+    <button type="button" class="tile tile--small tile--more" data-open="smartlog" data-cursor="abrir" style="--i:12">
+      <span class="tile__cover" data-cover="smartlog" data-size="sm"></span>
+      <span class="tile__label" data-i18n data-pt="API em Python" data-en="Python API">API em Python</span>
+      <span class="tile__big tile__big--sm">SmartLog API</span>
+    </button>
+  </main>
+
+  <!-- layouts alternativos (README, explorador, dividido) -->
+  <main id="alt" class="alt"></main>
+
+  <!-- janelas abertas -->
+  <div id="windows" class="windows"></div>
+
+  <!-- dock -->
+  <nav class="dock" id="dock" aria-label="Aplicativos"></nav>
+
+
+  <!-- cursor -->
+  <div class="cursor is-out" id="cursor" aria-hidden="true">
+    <svg class="cursor__arrow" viewBox="0 0 30 32">
+      <path d="M3.5 3.5 L25 15.8 L13.8 19.3 L7 28.5 Z" fill="none" stroke="#000" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="M3.5 3.5 L25 15.8 L13.8 19.3 L7 28.5 Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M3.5 3.5 L25 15.8 L13.8 19.3 L7 28.5 Z" fill="#000" stroke="#000" stroke-width="1" stroke-linejoin="round"/>
+    </svg>
+    <span class="cursor__label" id="cursor-label"></span>
+  </div>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
