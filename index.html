@@ -7,7 +7,7 @@
   <meta name="claude:search" content="Portfólio de desenvolvedor full stack em forma de área de trabalho: um bento grid de widgets que abrem janelas arrastáveis, com terminal interativo, dock e abertura em estilo boot. Lembra um sistema operacional no navegador.">
   <meta name="description" content="Gabriel Benicio, desenvolvedor full stack em João Pessoa. Java, Spring Boot, Python, Node.js, Angular, React e Rust.">
   <meta property="og:title" content="Gabriel Benicio | Desenvolvedor Full Stack">
-  <meta property="og:image" content="assets/img/profile.jpg">
+  <meta property="og:image" content="assets/img/profile-400.jpg">
   <meta name="theme-color" content="#0E1622">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1622'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='%23F4F6F9'/%3E%3Crect x='17' y='6' width='9' height='20' rx='2' fill='%236F8CFF'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2' fill='%23F4F6F9'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,15 +40,8 @@
     <a class="topbar__brand" href="#" data-cursor="início" data-app-home>Gabriel Benicio</a>
     <span class="topbar__role" data-i18n data-pt="Desenvolvedor full stack" data-en="Full stack developer">Desenvolvedor full stack</span>
     <time class="topbar__clock" id="clock">--:--</time>
-    <label class="topbar__layout"><span class="sr-only" data-i18n data-pt="Layout" data-en="Layout">Layout</span>
-      <select id="layout" data-cursor="layout">
-        <option value="bento">Bento</option>
-        <option value="readme">README</option>
-        <option value="explorador" data-i18n data-pt="Explorador" data-en="Explorer">Explorador</option>
-        <option value="dividido" data-i18n data-pt="Dividido" data-en="Split">Dividido</option>
-      </select>
-    </label>
     <span class="topbar__status"><span class="dot dot--ok"></span><span data-i18n data-pt="Disponível para projetos" data-en="Open to projects">Disponível para projetos</span></span>
+    <button type="button" class="topbar__help" id="tour-open" aria-label="Como navegar" data-cursor="tour">?</button>
     <button type="button" class="topbar__lang" id="lang" aria-label="Switch to English" data-cursor="idioma">EN</button>
   </header>
 
@@ -57,7 +50,7 @@
 
     <!-- você -->
     <section class="tile tile--hero" style="--i:0">
-      <img class="tile__avatar" src="assets/img/profile.jpg" alt="Foto de Gabriel Benicio" width="88" height="88">
+      <img class="tile__avatar" src="assets/img/profile-200.jpg" srcset="assets/img/profile-200.jpg 200w, assets/img/profile-400.jpg 400w" sizes="88px" alt="Foto de Gabriel Benicio" width="88" height="88">
       <p class="tile__hello" data-i18n data-pt="Olá, eu sou" data-en="Hi, I'm">Olá, eu sou</p>
       <p class="tile__name">Gabriel Benicio</p>
       <p class="tile__lead" data-i18n data-pt="Desenvolvedor full stack. Construo sistemas que rodam em produção, do banco de dados à interface." data-en="Full stack developer. I build systems that run in production, from the database to the interface.">Desenvolvedor full stack. Construo sistemas que rodam em produção, do banco de dados à interface.</p>
@@ -90,8 +83,9 @@
 
     <!-- stack -->
     <button type="button" class="tile tile--stack" data-open="stack" data-cursor="abrir" style="--i:3">
-      <span class="tile__label">Stack</span>
-      <span class="chips"><span>Angular</span><span>React</span><span>Spring</span><span>Node</span><span>Python</span><span>Postgres</span><span>Docker</span><span>Rust</span></span>
+      <span class="stack-tile__head"><span class="tile__label">Stack</span><span class="stack-tile__count" id="stack-count"></span></span>
+      <span class="stack-tile" id="stack-tile" aria-hidden="true"></span>
+      <span class="sr-only" id="stack-sr"></span>
     </button>
 
     <!-- R&R -->
@@ -156,7 +150,7 @@
       <span class="tile__big" data-i18n data-pt="Vamos conversar" data-en="Let's talk">Vamos conversar</span>
       <span class="contact-tile__right">
         <span class="tile__text tile__mono">bncgabriel.dev@gmail.com</span>
-        <span class="contact-tile__chips"><span data-i18n data-pt="Vaga full stack" data-en="Full stack role">Vaga full stack</span><span data-i18n data-pt="Projeto freelance" data-en="Freelance project">Projeto freelance</span><span>LinkedIn</span><span>GitHub</span></span>
+        <span class="contact-tile__chips"><span data-i18n data-pt="Vaga full stack" data-en="Full stack role">Vaga full stack</span><span data-i18n data-pt="Projeto freelance" data-en="Freelance project">Projeto freelance</span><span>WhatsApp</span><span>LinkedIn</span><span>GitHub</span></span>
       </span>
     </button>
 
@@ -168,15 +162,15 @@
     </button>
   </main>
 
-  <!-- layouts alternativos (README, explorador, dividido) -->
-  <main id="alt" class="alt"></main>
-
   <!-- janelas abertas -->
   <div id="windows" class="windows"></div>
 
   <!-- dock -->
   <nav class="dock" id="dock" aria-label="Aplicativos"></nav>
 
+
+  <!-- tour: como navegar (abre na primeira visita) -->
+  <div class="tour" id="tour" hidden></div>
 
   <!-- cursor -->
   <div class="cursor is-out" id="cursor" aria-hidden="true">
@@ -189,6 +183,7 @@
   </div>
 
   <script src="assets/js/content.js"></script>
+  <script src="assets/js/icons.js"></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

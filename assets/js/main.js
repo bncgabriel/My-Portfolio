@@ -1,9 +1,8 @@
 /* =========================================================
    Estação de trabalho — comportamento
    Um conteúdo (content.js), blocos reutilizáveis que o
-   desenham, e quatro layouts que só mudam a forma de chegar
-   nele: bento, README, explorador e dividido. Janelas,
-   terminal, dock e cursor são os mesmos em todos.
+   desenham, e uma área de trabalho em bento grid. Widgets,
+   dock e terminal abrem as mesmas janelas.
    ========================================================= */
 (() => {
   "use strict";
@@ -25,8 +24,8 @@
   let lang = store.get("lang") === "en" ? "en" : "pt";
   const t = (v) => (v && typeof v === "object" && !Array.isArray(v) ? (v[lang] ?? v.pt) : v);
   const UI = {
-    pt: { title: "Gabriel Benicio | Desenvolvedor Full Stack", close: "Fechar", minimize: "Minimizar", maximize: "Tela cheia", restore: "Restaurar tamanho", private: "Código privado", privateNote: "O código deste projeto é privado. Posso mostrar numa conversa ou numa chamada.", askDemo: "Pedir uma demonstração", studies: "Estudos e exercícios", projectsCount: "projetos", back: "Todos os projetos", code: "Ver código", open: "Abrir", details: "Detalhes", experience: "Experiência", education: "Formação", certs: "Certificações", highlights: "Destaques", stackTitle: "Tecnologias", projects: "Projetos", about: "Sobre", contact: "Contato", now: "Agora", since: "desde", contactLead: "Aberto a vagas full stack e a projetos freelance.", copy: "Copiar e-mail", copied: "E-mail copiado", cv: "Currículo", langLabel: "Switch to English", desktop: "Área de trabalho", layout: "Layout", available: "Disponível para projetos", terminal: "Terminal", openTerminal: "Abrir terminal", current: "atual" },
-    en: { title: "Gabriel Benicio | Full Stack Developer", close: "Close", minimize: "Minimize", maximize: "Full screen", restore: "Restore size", private: "Private code", privateNote: "This project's code is private. I can walk you through it in a call.", askDemo: "Ask for a demo", studies: "Studies and exercises", projectsCount: "projects", back: "All projects", code: "View code", open: "Open", details: "Details", experience: "Experience", education: "Education", certs: "Certifications", highlights: "Highlights", stackTitle: "Technologies", projects: "Projects", about: "About", contact: "Contact", now: "Now", since: "since", contactLead: "Open to full stack roles and freelance projects.", copy: "Copy email", copied: "Email copied", cv: "Résumé", langLabel: "Mudar para português", desktop: "Desktop", layout: "Layout", available: "Open to projects", terminal: "Terminal", openTerminal: "Open terminal", current: "now" }
+    pt: { title: "Gabriel Benicio | Desenvolvedor Full Stack", close: "Fechar", minimize: "Minimizar", maximize: "Tela cheia", restore: "Restaurar tamanho", private: "Código privado", privateNote: "O código deste projeto é privado. Posso mostrar numa conversa ou numa chamada.", askDemo: "Pedir uma demonstração", studies: "Estudos e exercícios", projectsCount: "projetos", back: "Todos os projetos", code: "Ver código", open: "Abrir", details: "Detalhes", experience: "Experiência", education: "Formação", certs: "Certificações", highlights: "Destaques", stackTitle: "Tecnologias", projects: "Projetos", about: "Sobre", contact: "Contato", now: "Agora", since: "desde", contactLead: "Aberto a vagas full stack e a projetos freelance.", copy: "Copiar e-mail", copied: "E-mail copiado", cv: "Currículo", langLabel: "Switch to English", desktop: "Área de trabalho", available: "Disponível para projetos", terminal: "Terminal", openTerminal: "Abrir terminal", current: "atual" },
+    en: { title: "Gabriel Benicio | Full Stack Developer", close: "Close", minimize: "Minimize", maximize: "Full screen", restore: "Restore size", private: "Private code", privateNote: "This project's code is private. I can walk you through it in a call.", askDemo: "Ask for a demo", studies: "Studies and exercises", projectsCount: "projects", back: "All projects", code: "View code", open: "Open", details: "Details", experience: "Experience", education: "Education", certs: "Certifications", highlights: "Highlights", stackTitle: "Technologies", projects: "Projects", about: "About", contact: "Contact", now: "Now", since: "since", contactLead: "Open to full stack roles and freelance projects.", copy: "Copy email", copied: "Email copied", cv: "Résumé", langLabel: "Mudar para português", desktop: "Desktop", available: "Open to projects", terminal: "Terminal", openTerminal: "Open terminal", current: "now" }
   };
   const ui = (k) => UI[lang][k];
 
@@ -70,20 +69,13 @@
     return el;
   }
   const project = (id) => D.projects.find((p) => p.id === id);
+  const waLink = (text = "") => `https://wa.me/${D.profile.whatsapp.number}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
   const ext = (href, label, cls = "button") => h("a", { class: cls, href, target: "_blank", rel: "noopener", "data-cursor": "link" }, label);
 
-  /* ---------- layout atual e navegação ---------- */
-  const LAYOUTS = ["bento", "readme", "explorador", "dividido"];
-  const urlLayout = new URLSearchParams(location.search).get("layout");
-  let layout = LAYOUTS.includes(urlLayout) ? urlLayout : LAYOUTS.includes(store.get("layout")) ? store.get("layout") : "bento";
-  // cada layout decide o que "ir para" significa: janela, página do explorador ou rolagem
-  function nav(id, source) {
-    if (layout === "explorador" && EXPLORER_PAGES.includes(id) || layout === "explorador" && project(id)) return explorerGo(id);
-    if (layout === "dividido" && $(`#sec-${id}`)) { $(`#sec-${id}`).scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); return; }
-    openApp(id, source);
-  }
+  /* ---------- navegação ---------- */
+  const nav = (id, source) => openApp(id, source);
 
-  /* ---------- blocos de conteúdo (usados por janelas e layouts) ---------- */
+  /* ---------- blocos de conteúdo (usados pelas janelas) ---------- */
   const B = {
     header(big) {
       const p = D.profile;
@@ -164,23 +156,37 @@
       return h("div", { class: "w-contact" },
         h("p", { class: "w-text", style: "margin:0" }, ui("contactLead")),
         h("a", { class: "w-email link", href: `mailto:${p.email}` }, p.email),
-        h("div", { class: "button-row" }, copyBtn, ext(p.linkedin, "LinkedIn"), ext(p.github, "GitHub"),
+        h("a", { class: "w-email link", href: waLink(), target: "_blank", rel: "noopener" }, `WhatsApp ${p.whatsapp.label}`),
+        h("div", { class: "button-row" }, copyBtn, ext(waLink(), "WhatsApp"), ext(p.linkedin, "LinkedIn"), ext(p.github, "GitHub"),
           h("button", { type: "button", class: "button", "data-cursor": "abrir", onclick: (e) => openApp("doc:cv", e.currentTarget) }, ui("cv"))));
     },
-    // tudo de uma vez: usado no README e no layout dividido
-    overview() {
-      return [
-        B.header(true), B.bio(), B.facts(), B.links(),
-        B.title(ui("projects"), "projetos"), B.projectsDetailed(),
-        B.title(ui("experience"), "trajetoria"), B.experience(),
-        B.title(ui("stackTitle"), "stack"), B.stack(),
-        B.title(ui("education")), B.education(),
-        B.title(ui("certs")), B.certs(),
-        B.title(ui("contact"), "contato"), B.contact()
-      ];
-    }
   };
   const GRAPH_SVG = $(".tile__graph")?.innerHTML || "";
+
+  /* ---------- widget Stack ----------
+     Uma faixa por camada (content.js > stack), com o logo de cada
+     tecnologia (icons.js). As faixas correm em sentidos alternados. */
+  const LANE_KEYS = { interface: "ui", api: "api", dados: "db", infra: "infra", seguranca: "sec", desktop: "app" };
+  function fillStackTile() {
+    const box = $("#stack-tile"); if (!box) return;
+    const icons = window.STACK_ICONS || {};
+    const chip = (i) => {
+      const key = typeof i.n === "string" ? i.n : i.n.pt, ic = icons[key];
+      return h("span", { class: `lane__chip${ic ? "" : " lane__chip--text"}`, style: ic ? `--brand:${ic.hex}` : null },
+        ic ? h("span", { class: "lane__ico", html: `<svg viewBox="0 0 24 24"><path d="${ic.d}"/></svg>` }) : null,
+        ic?.label || t(i.n));
+    };
+    const lanes = D.stack.map((g, n) => {
+      const run = () => h("span", { class: "lane__run" }, g.items.map(chip));
+      return h("span", { class: `lane${n % 2 ? " lane--rev" : ""}`, style: `--dur:${10 + g.items.length * 4}s` },
+        h("span", { class: "lane__k" }, LANE_KEYS[g.id] || g.id),
+        h("span", { class: "lane__track" }, h("span", { class: "lane__belt" }, run(), run())));
+    });
+    box.replaceChildren(...lanes);
+    const total = D.stack.reduce((a, g) => a + g.items.length, 0);
+    $("#stack-count").textContent = `${D.stack.length} ${lang === "en" ? "layers" : "camadas"} · ${total}`;
+    $("#stack-sr").textContent = D.stack.map((g) => `${t(g.group)}: ${g.items.map((i) => t(i.n)).join(", ")}`).join(". ");
+  }
   /* ---------- capas dos projetos ----------
      Sem foto? A capa é desenhada com informação real do projeto:
      fluxo de pedidos, modelo de dados, rotas da API ou a tela do app. */
@@ -354,7 +360,7 @@
         const s = layer(id);
         return h("section", { class: `arch__layer arch__layer--${id} ${cls}` },
           h("header", {}, h("h3", {}, t(s.group)), h("p", {}, t(s.hint))),
-          h("div", { class: "arch__chips" }, s.items.map((it) => h("button", { type: "button", class: "arch__chip", "aria-pressed": "false", "data-cursor": "ver", onclick: (e) => { $$(".arch__chip", wrap).forEach((b) => b.setAttribute("aria-pressed", "false")); e.currentTarget.setAttribute("aria-pressed", "true"); show(it, e.currentTarget); } }, t(it.n)))));
+          h("div", { class: "arch__chips" }, s.items.map((it) => h("button", { type: "button", class: "arch__chip", "aria-pressed": "false", "data-cursor": "onde", onclick: (e) => { $$(".arch__chip", wrap).forEach((b) => b.setAttribute("aria-pressed", "false")); e.currentTarget.setAttribute("aria-pressed", "true"); show(it, e.currentTarget); } }, t(it.n)))));
       };
       const link = (txt) => h("div", { class: "arch__link", "aria-hidden": "true" }, h("span", {}, txt));
       wrap.append(
@@ -378,6 +384,14 @@
         if (!body.value.trim()) { err.hidden = false; body.focus(); return; }
         location.href = `mailto:${p.email}?subject=${encodeURIComponent(subject.value || (L ? "Contact from portfolio" : "Contato pelo portfólio"))}&body=${encodeURIComponent(body.value)}`;
       });
+      const wa = h("button", { type: "button", class: "button", "data-cursor": "enviar" }, L ? "Send via WhatsApp" : "Enviar pelo WhatsApp");
+      wa.addEventListener("click", () => {
+        if (!body.value.trim()) { err.hidden = false; body.focus(); return; }
+        // WhatsApp: assunto em negrito na primeira linha, mensagem logo abaixo
+        const subj = subject.value.trim() || (L ? "Contact from portfolio" : "Contato pelo portfólio");
+        const text = `*${subj}*\n${body.value.trim()}`;
+        window.open(waLink(text), "_blank", "noopener");
+      });
       const copy = h("button", { type: "button", class: "button", "data-cursor": "copiar" }, ui("copy"));
       copy.addEventListener("click", async () => {
         try { await navigator.clipboard.writeText(p.email); copy.textContent = ui("copied"); } catch (e) { copy.textContent = p.email; }
@@ -392,11 +406,11 @@
           h("div", { class: "mail__chips" }, chips),
           h("label", { class: "sr-only", for: "mail-body" }, L ? "Message" : "Mensagem"),
           body, err,
-          h("div", { class: "button-row mail__actions" }, send, copy)),
+          h("div", { class: "button-row mail__actions" }, send, wa, copy)),
         h("aside", { class: "mail__side" },
           h("div", { class: "mail__card" }, h("p", { class: "mail__status" }, h("span", { class: "dot dot--ok" }), ui("available")), h("p", {}, ui("contactLead"))),
           h("div", { class: "mail__card" }, h("p", { class: "arch__k" }, L ? "Time in João Pessoa" : "Hora em João Pessoa"), h("p", { class: "mail__time" }, now, " (UTC−3)")),
-          h("div", { class: "mail__card mail__links" }, ext(p.linkedin, "LinkedIn"), ext(p.github, "GitHub"),
+          h("div", { class: "mail__card mail__links" }, ext(waLink(), "WhatsApp"), ext(p.linkedin, "LinkedIn"), ext(p.github, "GitHub"),
             h("button", { type: "button", class: "button", "data-cursor": "abrir", onclick: (e) => openApp("doc:cv", e.currentTarget) }, ui("cv")))))];
     },
 
@@ -459,7 +473,7 @@
     w.el.querySelector(".window__path").textContent = app.path;
     $$(".window__btn", w.el).forEach((b) => b.setAttribute("aria-label", b.dataset.act === "close" ? ui("close") : b.dataset.act === "max" ? (w.max ? ui("restore") : ui("maximize")) : ui("minimize")));
     const body = w.el.querySelector(".window__body");
-    if (w.id === "terminal") { if (!body.firstChild) body.append(Terminal({ embedded: false })); return; }
+    if (w.id === "terminal") { if (!body.firstChild) body.append(Terminal()); return; }
     const kids = app.project ? B.project(w.id) : app.doc ? RENDER.doc(w.id) : RENDER[w.id]();
     body.replaceChildren(...kids.filter(Boolean));
   }
@@ -598,8 +612,7 @@
       return h("button", { type: "button", class: `dock__item${a.dark ? " dock__item--dark" : ""}${w ? " is-open" : ""}${w?.minimized ? " is-min" : ""}`, "data-app": id, "aria-label": label, "data-cursor": "abrir", onclick: (e) => {
         const cur = windows.get(id);
         if (cur && !cur.minimized && cur.el.classList.contains("is-focused")) minimize(id);
-        else if (cur || a.doc || id === "terminal" || layout === "bento" || layout === "readme") openApp(id, e.currentTarget);
-        else nav(id, e.currentTarget);
+        else openApp(id, e.currentTarget);
       } }, h("span", { html: svg(a.icon), style: "display:contents" }), h("span", { class: "dock__tip" }, label));
     };
     dock.replaceChildren(...main.map(item), ...(extra.length ? [h("span", { class: "dock__sep" }), ...extra.map(item)] : []));
@@ -614,10 +627,10 @@
   dock.addEventListener("pointerleave", () => $$(".dock__item", dock).forEach((b) => b.style.removeProperty("--mag")));
 
   /* ---------- terminal ---------- */
-  const COMMANDS = ["help", "whoami", "sobre", "projetos", "ls", "open", "cat", "stack", "experiencia", "contato", "cv", "date", "lang", "layout", "github", "linkedin", "sudo", "echo", "clear", "exit"];
+  const COMMANDS = ["help", "whoami", "sobre", "projetos", "ls", "open", "cat", "stack", "experiencia", "contato", "cv", "date", "lang", "tour", "github", "linkedin", "sudo", "echo", "clear", "exit"];
   const ALIAS = { ajuda: "help", about: "sobre", projects: "projetos", abrir: "open", experience: "experiencia", xp: "experiencia", contact: "contato", limpar: "clear", sair: "exit" };
   const OPEN_TARGETS = ["sobre", "projetos", "trajetoria", "stack", "contato", ...D.projects.map((p) => p.id)];
-  function Terminal({ embedded }) {
+  function Terminal() {
     const out = h("div", { class: "term__out", "aria-live": "polite" });
     const input = h("input", { class: "term__input", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": "Comando" });
     const form = h("form", { class: "term__form" }, h("span", { class: "term__prompt" }, "gabriel@portfolio:~$"), input);
@@ -633,7 +646,7 @@
       const L = lang === "en";
       switch (cmd) {
         case "help":
-          [["whoami", L ? "who I am" : "quem sou eu"], ["sobre", L ? "short bio" : "bio curta"], ["projetos", L ? "list projects" : "lista os projetos"], ["open <nome>", L ? "open a section or project" : "abre uma seção ou projeto"], ["cat <projeto>", L ? "project summary" : "resumo de um projeto"], ["stack", L ? "technologies" : "tecnologias"], ["experiencia", L ? "work history" : "onde trabalhei"], ["contato", L ? "how to reach me" : "como falar comigo"], ["cv", L ? "open résumé" : "abre o currículo"], ["layout <nome>", "bento | readme | explorador | dividido"], ["lang pt|en", L ? "switch language" : "troca o idioma"], ["clear", L ? "clear screen" : "limpa a tela"]]
+          [["whoami", L ? "who I am" : "quem sou eu"], ["sobre", L ? "short bio" : "bio curta"], ["projetos", L ? "list projects" : "lista os projetos"], ["open <nome>", L ? "open a section or project" : "abre uma seção ou projeto"], ["cat <projeto>", L ? "project summary" : "resumo de um projeto"], ["stack", L ? "technologies" : "tecnologias"], ["experiencia", L ? "work history" : "onde trabalhei"], ["contato", L ? "how to reach me" : "como falar comigo"], ["cv", L ? "open résumé" : "abre o currículo"], ["tour", L ? "how to navigate (video)" : "como navegar (vídeo)"], ["lang pt|en", L ? "switch language" : "troca o idioma"], ["clear", L ? "clear screen" : "limpa a tela"]]
             .forEach(([a, b]) => line(span("term__accent", a.padEnd(16)), span("term__muted", b)));
           break;
         case "whoami": line(`${D.profile.name}, ${t(D.profile.role).toLowerCase()}`); line(span("term__muted", D.profile.location)); break;
@@ -655,14 +668,12 @@
         }
         case "stack": D.stack.forEach((g) => line(span("term__accent", t(g.group).padEnd(12)), g.items.map((i) => t(i.n)).join(", "))); break;
         case "experiencia": D.experience.forEach((x) => line(span("term__muted", (L ? x.whenEn : x.when).padEnd(10)), span(x.current ? "term__ok" : "", `${t(x.role)}, ${x.org}`))); break;
-        case "contato": line(h("a", { href: `mailto:${D.profile.email}` }, D.profile.email)); line(h("a", { href: D.profile.linkedin, target: "_blank", rel: "noopener" }, "linkedin")); line(h("a", { href: D.profile.github, target: "_blank", rel: "noopener" }, "github")); break;
+        case "contato": line(h("a", { href: `mailto:${D.profile.email}` }, D.profile.email)); line(h("a", { href: waLink(), target: "_blank", rel: "noopener" }, `whatsapp ${D.profile.whatsapp.label}`)); line(h("a", { href: D.profile.linkedin, target: "_blank", rel: "noopener" }, "linkedin")); line(h("a", { href: D.profile.github, target: "_blank", rel: "noopener" }, "github")); break;
         case "github": line(h("a", { href: D.profile.github, target: "_blank", rel: "noopener" }, D.profile.github)); break;
         case "linkedin": line(h("a", { href: D.profile.linkedin, target: "_blank", rel: "noopener" }, D.profile.linkedin)); break;
+        case "tour": line(span("term__ok", L ? "opening the tour…" : "abrindo o tour…")); setTimeout(openTour, 250); break;
         case "cv": line(span("term__ok", L ? "opening résumé…" : "abrindo currículo…")); openApp("doc:cv"); break;
         case "date": line(`${jpTime({ dateStyle: "full", timeStyle: "short" })} (João Pessoa)`); break;
-        case "layout":
-          if (LAYOUTS.includes(args[0])) { line(span("term__ok", `layout: ${args[0]}`)); setTimeout(() => setLayout(args[0]), 200); }
-          else line(span("term__muted", `layout <${LAYOUTS.join("|")}>`));
           break;
         case "lang":
           if (args[0] === "pt" || args[0] === "en") { lang = args[0]; store.set("lang", lang); line(span("term__ok", lang === "en" ? "language: english" : "idioma: português")); setTimeout(applyLanguage, 0); }
@@ -674,7 +685,7 @@
           setTimeout(() => nav("contato"), 500); break;
         case "echo": line(args.join(" ")); break;
         case "clear": out.replaceChildren(); break;
-        case "exit": if (!embedded) closeApp("terminal"); else line(span("term__muted", L ? "this terminal stays open here" : "este terminal fica aberto aqui")); break;
+        case "exit": closeApp("terminal"); break;
         default: line(span("term__muted", L ? `command not found: ${c0}. Type help.` : `comando não encontrado: ${c0}. Digite help.`));
       }
     };
@@ -692,7 +703,7 @@
       else if (e.key === "Tab") {
         e.preventDefault();
         const parts = input.value.split(" ");
-        const pool = parts.length > 1 ? (["open", "abrir"].includes(parts[0]) ? OPEN_TARGETS : parts[0] === "cat" ? D.projects.map((p) => p.id) : parts[0] === "layout" ? LAYOUTS : []) : COMMANDS;
+        const pool = parts.length > 1 ? (["open", "abrir"].includes(parts[0]) ? OPEN_TARGETS : parts[0] === "cat" ? D.projects.map((p) => p.id) : []) : COMMANDS;
         const hit = pool.filter((c) => c.startsWith(parts.at(-1)));
         if (hit.length === 1) { parts[parts.length - 1] = hit[0]; input.value = parts.join(" ") + (parts.length === 1 ? " " : ""); }
         else if (hit.length > 1) line(span("term__muted", hit.join("  ")));
@@ -702,78 +713,6 @@
     return term;
   }
 
-  /* ---------- layouts ---------- */
-  const alt = $("#alt");
-  const EXPLORER_PAGES = ["sobre", "projetos", "trajetoria", "stack", "contato"];
-  let explorerCurrent = "sobre";
-
-  function chrome(title, path, ...body) {
-    return h("section", { class: "pane" },
-      h("header", { class: "pane__bar" }, h("span", { class: "pane__dots", "aria-hidden": "true" }, h("i"), h("i"), h("i")), h("span", { class: "window__title" }, title), h("span", { class: "window__path" }, path)),
-      ...body);
-  }
-
-  function renderReadme() {
-    const icons = Object.entries(APPS).filter(([, a]) => a.dock || a.project).map(([id, a]) =>
-      h("button", { type: "button", class: `desk-icon${a.dark ? " desk-icon--dark" : ""}`, "data-cursor": "abrir", onclick: (e) => openApp(id, e.currentTarget.firstChild) },
-        h("span", { class: "desk-icon__img", html: svg(a.icon) }), h("span", { class: "desk-icon__label" }, t(a.title))));
-    alt.replaceChildren(h("div", { class: "readme" },
-      h("nav", { class: "desk-icons", "aria-label": ui("desktop") }, icons),
-      chrome("README.md", "~/README.md", h("article", { class: "pane__body readme__doc" }, ...B.overview()))));
-  }
-
-  function renderExplorer() {
-    const side = h("nav", { class: "explorer__side", "aria-label": ui("projects") },
-      ...EXPLORER_PAGES.map((id) => h("button", { type: "button", class: "explorer__link", "data-page": id, "data-cursor": "ir", onclick: () => explorerGo(id) }, h("span", { class: "b-ico", html: svg(APPS[id].icon) }), t(APPS[id].title))),
-      h("p", { class: "explorer__group" }, ui("projects")),
-      ...D.projects.map((p) => h("button", { type: "button", class: "explorer__link explorer__link--sub", "data-page": p.id, "data-cursor": "ir", onclick: () => explorerGo(p.id) }, h("span", { class: "b-ico", html: svg("code") }), pname(p))),
-      h("button", { type: "button", class: "explorer__term", "data-cursor": "abrir", onclick: (e) => openApp("terminal", e.currentTarget) }, h("span", { class: "b-ico", html: svg("terminal") }), ui("openTerminal")));
-    const main = h("div", { class: "explorer__main" }, h("p", { class: "explorer__crumb", id: "crumb" }), h("div", { class: "explorer__page", id: "explorer-page" }));
-    alt.replaceChildren(h("div", { class: "explorer" }, chrome(D.profile.name, "~", h("div", { class: "explorer__body" }, side, main))));
-    explorerGo(explorerCurrent, true);
-  }
-
-  function explorerGo(id, instant) {
-    if (layout !== "explorador") return;
-    explorerCurrent = id;
-    const page = $("#explorer-page");
-    const kids = project(id) ? B.project(id)
-      : id === "sobre" ? [B.header(true), B.bio(), B.facts(), B.links(), B.title(ui("now")), h("p", { class: "w-text" }, t(D.experience[0].text))]
-      : id === "projetos" ? [h("h2", { class: "w-title" }, ui("projects")), B.projectsDetailed()]
-      : id === "trajetoria" ? RENDER.trajetoria()
-      : id === "stack" ? RENDER.stack()
-      : RENDER.contato();
-    $("#crumb").textContent = APPS[id].path;
-    $$(".explorer__link").forEach((l) => l.classList.toggle("is-active", l.dataset.page === id || (l.dataset.page === "projetos" && !!project(id))));
-    const swap = () => { page.replaceChildren(...kids.filter(Boolean)); page.scrollTop = 0; page.closest(".explorer__main").scrollTop = 0; };
-    // transição entre páginas: View Transitions quando houver, senão um deslize curto
-    if (instant || reduced) swap();
-    else if (document.startViewTransition) document.startViewTransition(swap);
-    else { swap(); page.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" }); }
-    if (isPhone() && !instant) page.closest(".explorer__main").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-  }
-
-  function renderSplit() {
-    alt.replaceChildren(h("div", { class: "split" },
-      chrome("README.md", "~/README.md", h("article", { class: "pane__body" }, ...B.overview())),
-      h("aside", { class: "split__term" }, chrome(ui("terminal"), "gabriel@portfolio: ~", Terminal({ embedded: true })))));
-  }
-
-  function setLayout(next, first) {
-    layout = next; store.set("layout", next);
-    root.dataset.layout = next;
-    const sel = $("#layout"); if (sel) sel.value = next;
-    const params = new URLSearchParams(location.search); params.set("layout", next);
-    history.replaceState(null, "", `${location.pathname}?${params}${location.hash}`);
-    const draw = () => {
-      if (next === "readme") renderReadme(); else if (next === "explorador") renderExplorer(); else if (next === "dividido") renderSplit(); else alt.replaceChildren();
-      renderDock();
-      if (!first) scrollTo(0, 0);
-    };
-    if (!first && !reduced && document.startViewTransition) document.startViewTransition(draw); else draw();
-  }
-  $("#layout").addEventListener("change", (e) => setLayout(e.target.value));
-
   /* ---------- idioma: aplicar ---------- */
   function applyLanguage() {
     root.lang = lang === "en" ? "en" : "pt-BR";
@@ -782,8 +721,8 @@
     const btn = $("#lang"); btn.textContent = lang === "en" ? "PT" : "EN"; btn.setAttribute("aria-label", ui("langLabel"));
     $("#desktop").setAttribute("aria-label", ui("desktop"));
     windows.forEach((w) => { if (w.id !== "terminal") renderWindow(w); else renderWindow(w); });
-    if (layout !== "bento") setLayout(layout, true);
     if (typeof fillCovers === "function") fillCovers();
+    fillStackTile();
     renderDock();
     tickClock();
   }
@@ -821,8 +760,8 @@
 
   /* ---------- cursor: seta + o que o elemento faz ---------- */
   const LABELS = {
-    pt: { abrir: "abrir", arrastar: "arrastar", link: "abrir link", digitar: "abrir terminal", idioma: "idioma", "início": "início", ir: "ir", layout: "trocar layout", fechar: "fechar", minimizar: "minimizar", copiar: "copiar", "tela cheia": "tela cheia", restaurar: "restaurar", ver: "ver", usar: "usar", enviar: "enviar" },
-    en: { abrir: "open", arrastar: "drag", link: "open link", digitar: "open terminal", idioma: "language", "início": "home", ir: "go", layout: "change layout", fechar: "close", minimizar: "minimize", copiar: "copy", "tela cheia": "full screen", restaurar: "restore", ver: "view", usar: "use", enviar: "send" }
+    pt: { abrir: "abrir", arrastar: "arrastar", link: "abrir link", digitar: "abrir terminal", idioma: "idioma", "início": "início", ir: "ir", fechar: "fechar", minimizar: "minimizar", copiar: "copiar", "tela cheia": "tela cheia", restaurar: "restaurar", ver: "ver", usar: "usar", enviar: "enviar", tour: "como navegar", pular: "pular para", onde: "ver onde usei" },
+    en: { abrir: "open", arrastar: "drag", link: "open link", digitar: "open terminal", idioma: "language", "início": "home", ir: "go", fechar: "close", minimizar: "minimize", copiar: "copy", "tela cheia": "full screen", restaurar: "restore", ver: "view", usar: "use", enviar: "send", tour: "how to navigate", pular: "jump to", onde: "see where I used it" }
   };
   function initCursor() {
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -838,6 +777,7 @@
     addEventListener("pointerdown", () => cur.classList.add("is-down"));
     addEventListener("pointerup", () => cur.classList.remove("is-down"));
     root.addEventListener("pointerleave", () => cur.classList.add("is-out"));
+    const CURSOR_HINTS = new Set(["arrastar", "idioma", "início", "tour", "usar", "onde"]);
     const actionOf = (el) => {
       if (el.dataset.cursor) return el.dataset.cursor;
       if (el.classList.contains("window__btn")) return el.dataset.act === "close" ? "fechar" : el.dataset.act === "max" ? el.dataset.cursor : "minimizar";
@@ -848,10 +788,103 @@
       const text = e.target.closest("input, textarea, select, .term, iframe");
       cur.classList.toggle("is-text", !!text);
       const target = !text && e.target.closest("[data-cursor], a, button");
-      cur.classList.toggle("is-hover", !!target);
-      if (target) { const a = actionOf(target); label.textContent = LABELS[lang][a] || a; }
+      // o rótulo só aparece quando a ação não se explica sozinha
+      const a = target && actionOf(target);
+      const show = !!a && CURSOR_HINTS.has(a);
+      cur.classList.toggle("is-hover", show);
+      if (show) label.textContent = LABELS[lang][a] || a;
     });
   }
+
+  /* ---------- tour: vídeo de como navegar ----------
+     Gravado do próprio site (assets/video/tour-pt|en). Os passos
+     acompanham o vídeo; clicar num passo pula para aquele trecho. */
+  const TOUR_END = 31.3, TOUR_SPEED = 1.3;
+  const TOUR_STEPS = [
+    { t: 0, pt: ["Clique num widget", "Cada bloco abre uma janela. Passe o mouse na Stack para ver as tecnologias em cor."], en: ["Click a widget", "Every block opens a window. Hover the Stack to see the technologies in colour."] },
+    { t: 7.7, pt: ["Arraste, amplie, feche", "Arraste pela barra, use tela cheia no botão ou com duplo clique e feche com Esc."], en: ["Drag, expand, close", "Drag by the title bar, go full screen with the button or a double click, close with Esc."] },
+    { t: 15.7, pt: ["Use a dock", "Sobre, Projetos, Trajetória, Stack, Contato e Terminal ficam sempre à mão, embaixo."], en: ["Use the dock", "About, Projects, Journey, Stack, Contact and Terminal are always at hand, at the bottom."] },
+    { t: 22.5, pt: ["Ou digite no terminal", "help lista os comandos; open stack abre a mesma janela."], en: ["Or type in the terminal", "help lists the commands; open stack opens the same window."] }
+  ];
+  const tourEl = $("#tour");
+  let tourReturn = null;
+  function openTour() {
+    if (!tourEl.hidden) return;
+    const L = lang === "en", k = L ? "en" : "pt";
+    tourReturn = document.activeElement;
+    const video = h("video", { class: "tour__video", muted: true, playsinline: true, preload: "metadata", poster: `assets/video/tour-${k}.jpg`, "aria-label": L ? "Screen recording: navigating the portfolio" : "Gravação de tela: navegando pelo portfólio" },
+      h("source", { src: `assets/video/tour-${k}.webm`, type: "video/webm" }),
+      h("source", { src: `assets/video/tour-${k}.mp4`, type: "video/mp4" }));
+    video.muted = true;
+    video.defaultPlaybackRate = video.playbackRate = TOUR_SPEED;
+    if (reduced) video.controls = true; else video.autoplay = true;
+    const steps = TOUR_STEPS.map((s, i) => h("li", {},
+      h("button", { type: "button", class: "tour__step", "data-cursor": "pular", onclick: () => play(s.t) },
+        h("span", { class: "tour__n" }, String(i + 1)),
+        h("span", {}, h("strong", {}, s[k][0]), h("span", { class: "tour__desc" }, s[k][1])),
+        h("span", { class: "tour__bar", "aria-hidden": "true" }, h("i")))));
+    const close = () => closeTour();
+    // ao final: uma pergunta sobre o vídeo parado, até a pessoa escolher, voltar a um passo ou fechar
+    const go = (id) => () => { closeTour(); if (id) setTimeout(() => (id === "terminal" ? openApp : nav)(id, $(`[data-open="${id}"]`)), 260); };
+    const ask = h("div", { class: "tour__ask", role: "group", "aria-labelledby": "tour-ask" },
+      h("p", { class: "tour__ask-q", id: "tour-ask" }, L ? "Where do you want to start?" : "Por onde você quer começar?"),
+      h("div", { class: "tour__ask-opts" },
+        [["projetos", "folder", L ? "Projects" : "Projetos"], ["terminal", "terminal", "Terminal"], ["contato", "mail", L ? "Talk to me" : "Falar comigo"]].map(([id, ic, label]) =>
+          h("button", { type: "button", class: "tour__opt", "data-cursor": "abrir", onclick: go(id) }, h("span", { class: "b-ico", html: svg(ic) }), label)),
+        h("button", { type: "button", class: "tour__opt tour__opt--ghost", "data-cursor": "fechar", onclick: go(null) }, L ? "Explore on my own" : "Explorar sozinho")),
+      h("button", { type: "button", class: "tour__replay link", "data-cursor": "ver", onclick: () => play(0) }, L ? "Watch again" : "Assistir de novo"));
+    const media = h("div", { class: "tour__media" }, video, ask);
+    function play(t) {
+      media.classList.remove("is-ended");
+      video.currentTime = t + 0.05;
+      video.play().catch(() => {});
+    }
+    video.addEventListener("ended", () => {
+      media.classList.add("is-ended");
+      setTimeout(() => { if (media.classList.contains("is-ended")) $(".tour__opt", ask)?.focus({ preventScroll: true }); }, 280);
+    });
+    tourEl.replaceChildren(h("div", { class: "tour__panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "tour-title" },
+      media,
+      h("div", { class: "tour__side" },
+        h("p", { class: "tour__kicker" }, L ? "First time here?" : "Primeira vez aqui?"),
+        h("h2", { class: "tour__title", id: "tour-title" }, L ? "How to get around" : "Como navegar"),
+        h("ol", { class: "tour__steps" }, steps),
+        h("div", { class: "tour__actions" },
+          h("button", { type: "button", class: "button button--primary", "data-cursor": "abrir", onclick: close }, L ? "Explore the portfolio" : "Explorar o portfólio")),
+        h("p", { class: "tour__hint" }, L ? "Watch again anytime with the ? at the top or the tour command." : "Reveja quando quiser no ? do topo ou com o comando tour.")),
+      h("button", { type: "button", class: "tour__close", "aria-label": ui("close"), "data-cursor": "fechar", html: svg("close"), onclick: close })));
+    // passo atual e progresso dentro dele
+    const items = $$(".tour__step", tourEl);
+    const sync = () => {
+      const ct = video.currentTime;
+      TOUR_STEPS.forEach((s, i) => {
+        const end = TOUR_STEPS[i + 1]?.t ?? TOUR_END;
+        const on = ct >= s.t && ct < end;
+        items[i].classList.toggle("is-on", on);
+        items[i].style.setProperty("--p", on ? Math.min(1, (ct - s.t) / (end - s.t)).toFixed(3) : ct >= end ? 1 : 0);
+      });
+      if (!tourEl.hidden) requestAnimationFrame(sync);
+    };
+    tourEl.hidden = false;
+    $$("body > :not(#tour):not(#cursor):not(script)").forEach((el) => { el.inert = true; });
+    root.classList.add("has-tour");
+    requestAnimationFrame(() => { tourEl.classList.add("is-open"); sync(); });
+    $(".tour__actions .button", tourEl).focus({ preventScroll: true });
+    if (!reduced) video.play().catch(() => {});
+  }
+  function closeTour() {
+    if (tourEl.hidden) return;
+    store.set("tour-seen", "1");
+    tourEl.classList.remove("is-open");
+    $$("body > [inert]").forEach((el) => { el.inert = false; });
+    root.classList.remove("has-tour");
+    const v = $("video", tourEl); v?.pause();
+    setTimeout(() => { tourEl.hidden = true; tourEl.replaceChildren(); }, reduced ? 0 : 220);
+    tourReturn?.focus?.({ preventScroll: true });
+  }
+  tourEl.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeTour(); } });
+  tourEl.addEventListener("click", (e) => { if (e.target === tourEl) closeTour(); });
+  $("#tour-open").addEventListener("click", openTour);
 
   /* ---------- abertura ---------- */
   function boot(done) {
@@ -882,13 +915,14 @@
   }
 
   /* ---------- início ---------- */
-  setLayout(layout, true);
+  renderDock();
   applyLanguage();
   fillCovers();
   initCursor();
   requestAnimationFrame(parallax);
   boot(() => {
     miniTerm();
+    if (!store.get("tour-seen") && !location.hash) setTimeout(openTour, 700);
     const id = decodeURIComponent(location.hash.slice(1));
     if (appOf(id) && !id.startsWith("doc:")) setTimeout(() => nav(id, $(`[data-open="${CSS.escape(id)}"]`)), 300);
   });

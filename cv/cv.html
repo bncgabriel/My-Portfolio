@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gabriel Benicio - Desenvolvedor Full Stack - Currículo</title>
+<meta name="author" content="Gabriel Benicio">
+<meta name="description" content="Currículo de Gabriel Benicio, desenvolvedor full stack: Java, Spring Boot, Angular, Node.js, TypeScript, React, Next.js, PostgreSQL, Docker.">
+<!--
+  Fonte do currículo em PDF (assets/docs/CV_Gabriel_Benicio.pdf).
+  Pensado para ATS: uma coluna, sem tabelas, ícones, cabeçalho ou rodapé;
+  títulos de seção padrão; datas MM/AAAA; links por extenso.
+  Para gerar o PDF: node cv/build.mjs (com o site servido em localhost:8765).
+-->
+<style>
+  @page { size: A4; margin: 12mm 14mm 12mm 14mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 400 9.3pt/1.36 "Lato", Arial, sans-serif; color: #1b2230; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 21pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: #0e1420; }
+  .title { margin-top: 2pt; font-size: 11pt; font-weight: 600; color: #2f56d6; }
+  .contact { margin-top: 5pt; font-size: 8.9pt; color: #3c4658; }
+  .contact span + span::before { content: " | "; color: #9aa3b2; }
+  h2 { margin: 9pt 0 4pt; padding-bottom: 2.5pt; border-bottom: 0.8pt solid #c9d0db; font-size: 9.6pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0e1420; break-after: avoid; }
+  p { margin-bottom: 3pt; }
+  .job { margin-bottom: 5.5pt; }
+  .job-head { break-after: avoid; }
+  li { break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; gap: 12pt; align-items: baseline; }
+  .job-head strong { font-size: 9.9pt; font-weight: 700; color: #0e1420; }
+  .org { color: #3c4658; }
+  .when { flex: none; font-size: 8.9pt; color: #3c4658; font-variant-numeric: tabular-nums; }
+  .ctx { margin: 1pt 0 2.5pt; color: #3c4658; }
+  ul { margin: 2pt 0 2.5pt 12pt; }
+  li { margin-bottom: 1.8pt; padding-left: 1pt; }
+  li::marker { color: #7a8597; }
+  .tech { font-size: 8.8pt; color: #3c4658; }
+  .tech b, .skills b { font-weight: 600; color: #1b2230; }
+  .proj { margin-bottom: 4pt; break-inside: avoid; }
+  .skills p { margin-bottom: 2pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Gabriel Benicio</h1>
+  <p class="title">Desenvolvedor Full Stack | Java, Spring Boot, Angular, Node.js, React</p>
+  <p class="contact">
+    <span>João Pessoa, PB</span><span>(83) 99662-9399</span><span>bncgabriel.dev@gmail.com</span>
+  </p>
+  <p class="contact">
+    <span>linkedin.com/in/gabriel-benicioo</span><span>github.com/bncgabriel</span><span>portfolio-gabriel-benicio.vercel.app</span>
+  </p>
+</header>
+
+<h2>Resumo profissional</h2>
+<p>Desenvolvedor Full Stack com experiência em sistemas de gestão para o setor público. Na Egen Tech, atuo em três sistemas de gestão de obras públicas com Java, Spring Boot e Angular. Na CBTU, liderei a unificação da bilheteria (dinheiro, Pix e gratuidades) e eliminei pagamentos duplicados com idempotência. Trabalho do banco de dados à interface, com foco em integridade dos dados, testes automatizados e simplicidade para quem usa o sistema. Disponível para CLT ou PJ.</p>
+
+<h2>Experiência profissional</h2>
+
+<div class="job">
+  <div class="job-head"><p><strong>Desenvolvedor Júnior I</strong> <span class="org">| Egen Tech</span></p><span class="when">09/2026 – Atual</span></div>
+  <p class="ctx">Três sistemas de gestão de obras públicas: orçamento, composição de preços, licitação, contratação e execução de obras.</p>
+  <ul>
+    <li>Implementei o cálculo do preço de serviços compostos a partir dos componentes, com endpoint em lote no lugar das consultas item a item e bloqueio da inclusão quando falta preço, listando os itens faltantes.</li>
+    <li>Criei a suíte de testes E2E com Playwright: 762 testes por layout em seis módulos, cobrindo fluxos principais, relatórios em PDF e Excel, permissões e falhas (erros 4xx/5xx, rede caída, servidor lento e dados inválidos).</li>
+    <li>Projetei e implementei, no back-end e no front-end dos três sistemas, filtros avançados de insumos, serviços e tabelas de preço, com seleções paginadas no servidor e validação das entradas.</li>
+    <li>Criei mappers entre DTOs e entidades que preservam campos não enviados nas atualizações e impedem a exposição de senhas na API; migrei a injeção de dependências para construtor, facilitando testes unitários.</li>
+    <li>Padronizei a geração de relatórios em PDF e Excel com o cabeçalho institucional do cliente e corrigi a paginação dos relatórios analíticos.</li>
+  </ul>
+  <p class="tech"><b>Tecnologias:</b> Java, Spring Boot, Hibernate/JPA, Angular, TypeScript, RxJS, Playwright</p>
+</div>
+
+<div class="job">
+  <div class="job-head"><p><strong>Estagiário de Engenharia de Software</strong> <span class="org">| Companhia Brasileira de Trens Urbanos (CBTU)</span></p><span class="when">09/2025 – 09/2026</span></div>
+  <ul>
+    <li>Liderei a unificação do sistema de bilheteria, integrando os módulos de Pix e de gratuidades e consolidando dinheiro, Pix e gratuidades (idosos, PcD e demais beneficiários) em uma única plataforma.</li>
+    <li>Implementei idempotência na verificação de transações via API do PagTesouro, eliminando registros duplicados: 100% dos Pix do último mês acompanhado registrados corretamente no banco, no relatório do sistema e no SISGRU, com testes automatizados de rejeição (HTTP 409).</li>
+    <li>Desenvolvi a conciliação diária de pagamentos (pagos, pendentes e não pagos), com nova verificação quando o balanço diverge dos dados oficiais.</li>
+    <li>Assumi e concluí o módulo de gratuidades: troquei o controle apenas quantitativo por registro nominal de passageiros, com validação por QR Code com regras antifraude e controle de acesso por perfil (bilheteiro, supervisor e administrador).</li>
+    <li>Criei a auditoria de alterações do sistema (quem fez o quê e onde), sem exclusão pela aplicação e restrita ao superusuário, e a criptografia de dados sensíveis como CPF, em conformidade com a LGPD.</li>
+    <li>Viabilizei pagamentos por QR Code na bilheteria física, reduzindo a exposição a assaltos; o projeto começou a ser expandido para outras Superintendências.</li>
+    <li>Automatizei o deploy com Docker por script em desenvolvimento e produção, em VMs Proxmox.</li>
+  </ul>
+  <p class="tech"><b>Tecnologias:</b> Node.js, Next.js, TypeScript, PostgreSQL, Docker, Proxmox, REST, WebSocket, Shell Script</p>
+</div>
+
+<div class="job">
+  <div class="job-head"><p><strong>Estagiário de Infraestrutura e Redes</strong> <span class="org">| Vox Tecnologia</span></p><span class="when">02/2025 – 09/2025</span></div>
+  <ul>
+    <li>Configurei e mantive ambientes Linux de desenvolvimento para os times de DEV, QA e P.O., com provisionamento de máquinas virtuais no VMware, preparação de notebooks e padronização por perfil de usuário.</li>
+    <li>Escrevi scripts Bash para instalação e atualização automática de programas e automatizei o deploy do agente GLPI para controle patrimonial, eliminando a configuração manual em cada máquina.</li>
+    <li>Implementei monitoramento de infraestrutura com Prometheus, Grafana, Zabbix e Uptime Kuma, configurei o servidor de e-mail Carbonio CE e atuei na detecção e contenção de ameaças com Wazuh.</li>
+  </ul>
+  <p class="tech"><b>Tecnologias:</b> Linux, Bash, Ansible, Docker, VMware, GLPI, Prometheus, Grafana, Zabbix, Uptime Kuma, Wazuh</p>
+</div>
+
+<div class="job">
+  <div class="job-head"><p><strong>Presidente da Comissão de Projetos e Extensão</strong> <span class="org">| LATIM, UNIESP</span></p><span class="when">01/2025 – 06/2025</span></div>
+  <div class="job-head"><p><strong>Monitor de Banco de Dados</strong> <span class="org">| LATIM, UNIESP</span></p><span class="when">04/2024 – 01/2025</span></div>
+  <ul><li>Liderei tecnicamente equipes em projetos acadêmicos (requisitos, arquitetura, prazos e entregas) e ministrei aulas práticas de SQL, PostgreSQL e modelagem de dados.</li></ul>
+</div>
+
+<h2>Projetos</h2>
+
+<div class="proj">
+  <p><strong>R&amp;R, e-commerce full stack</strong> <span class="org">(código privado)</span></p>
+  <p>Loja de moda com checkout Pix ou cartão, estorno e painel de gestão (pedidos, estoque, compras, notas fiscais e financeiro). Checkout idempotente numa única transação, livro de estoque imutável com custo médio ponderado e 102 cenários de teste ponta a ponta, incluindo compras simultâneas. <span class="tech"><b>Tecnologias:</b> React 19, TanStack Start, TypeScript, PostgreSQL, Zod, Tailwind CSS, Docker.</span></p>
+</div>
+
+<div class="proj">
+  <p><strong>Mecano Software, gestão de oficinas mecânicas</strong> <span class="org">(Hydra SoftwareHouse, em dupla, código privado)</span></p>
+  <p>Clientes, veículos, ordens de serviço, estoque, orçamentos e financeiro. API em Spring Boot (herança JOINED no JPA) e front-end em Next.js, com PostgreSQL no Docker Compose e Swagger/OpenAPI. Em andamento: versão desktop que funciona offline e sincroniza quando a conexão volta. <span class="tech"><b>Tecnologias:</b> Java, Spring Boot, JPA, PostgreSQL, Next.js, TypeScript, Docker.</span></p>
+</div>
+
+<div class="proj">
+  <p><strong>Arauto, cliente Git desktop</strong> <span class="org">(github.com/bncgabriel/Arauto)</span></p>
+  <p>Cliente Git para Linux e Windows com grafo de commits e integração com GitHub e GitLab. Núcleo em Rust com gitoxide e interface em Angular no Tauri 2. <span class="tech"><b>Tecnologias:</b> Rust, Tauri 2, Angular, gitoxide, SQLite.</span></p>
+</div>
+
+<div class="proj">
+  <p><strong>DivideAi, divisão de despesas em grupo</strong> <span class="org">(github.com/bncgabriel/DivideAi)</span></p>
+  <p>Calcula o menor número de transferências para quitar todo o grupo. Login com JWT, convite por link ou código, divisão personalizada e relatório em PDF. <span class="tech"><b>Tecnologias:</b> React, Spring Boot, PostgreSQL, JWT, Docker, Nginx.</span></p>
+</div>
+
+<div class="proj">
+  <p><strong>Lastro, app Android de finanças pessoais</strong> <span class="org">(código privado)</span></p>
+  <p>Captura transações pelas notificações dos bancos, concilia com o Open Finance e prevê o saldo até o próximo salário. <span class="tech"><b>Tecnologias:</b> Kotlin, Jetpack Compose, Room, SQLCipher, Cloudflare Workers.</span></p>
+</div>
+
+<div class="proj">
+  <p><strong>SmartLog API e Clipboard History Popup</strong> <span class="org">(github.com/bncgabriel)</span></p>
+  <p>API REST de logística de cargas com regras transacionais (Python, FastAPI, SQLAlchemy, PostgreSQL) e extensão do GNOME Shell para histórico da área de transferência (JavaScript/GJS).</p>
+</div>
+
+<h2>Competências técnicas</h2>
+<div class="skills">
+  <p><b>Back-end:</b> Java, Spring Boot, Hibernate/JPA, Node.js, Express, TypeScript, Python, FastAPI, APIs REST, GraphQL, WebSocket</p>
+  <p><b>Front-end:</b> Angular, RxJS, React, Next.js, TypeScript, Tailwind CSS, HTML5, CSS3</p>
+  <p><b>Banco de dados:</b> PostgreSQL, SQL, modelagem de dados, Redis, SQLite</p>
+  <p><b>Testes:</b> Playwright (E2E), Jest, Cypress, JUnit, Testcontainers</p>
+  <p><b>DevOps e infraestrutura:</b> Docker, Docker Compose, CI/CD, Git, GitHub, Linux, Bash, Ansible, Nginx, Proxmox, VMware, Prometheus, Grafana, Zabbix</p>
+  <p><b>Segurança e dados:</b> idempotência, transações, RBAC, auditoria, criptografia e LGPD, validação de entradas, prevenção de SQL injection, Wazuh</p>
+  <p><b>Desktop e mobile:</b> Rust, Tauri, Kotlin, Jetpack Compose</p>
+</div>
+
+<h2>Formação acadêmica</h2>
+<div class="job-head"><p><strong>MBA em Full Stack Web Development</strong> <span class="org">| UNIESP, João Pessoa, PB</span></p><span class="when">Previsão: 12/2027</span></div>
+<div class="job-head"><p><strong>Bacharelado em Sistemas de Informação</strong> <span class="org">| UNIESP, João Pessoa, PB (com aproveitamento do Tecnólogo)</span></p><span class="when">2025 – 2026</span></div>
+<div class="job-head"><p><strong>Tecnólogo em Sistemas para Internet</strong> <span class="org">| UNIESP, João Pessoa, PB</span></p><span class="when">2021 – 2024</span></div>
+
+<h2>Certificações</h2>
+<ul>
+  <li>Spring Professional Learning Path: Spring Framework Essentials, Spring Boot e REST API | Spring Academy, 2025</li>
+  <li>Ambiente de Teste de Software | SIN Comunicação, 2024</li>
+  <li>DevOps &amp; Agile Culture | FIAP, 2024</li>
+  <li>User Experience | FIAP, 2024</li>
+  <li>Scrum Fundamentals Certified | VMEdu, 2023</li>
+</ul>
+
+<h2>Idiomas</h2>
+<p>Português: nativo | Inglês: fluente (C1) | Espanhol: básico (A1)</p>
+
+</body>
+</html>

@@ -15,8 +15,10 @@ Sem build e sem dependências: HTML, CSS e JavaScript puros, fontes servidas loc
     │   └── style.css         # componentes
     ├── js/
     │   ├── content.js        # todo o conteúdo (pt e en): perfil, projetos, experiência, stack
+    │   ├── icons.js          # logos das tecnologias (Simple Icons, CC0)
     │   └── main.js           # janelas, dock, terminal, abertura, cursor, parallax, idioma
     ├── fonts/                # Geist e Geist Mono (woff2)
+    ├── video/                # tour de navegação (webm, mp4, poster)
     ├── img/
     ├── docs/                 # currículo
     └── certifications/
@@ -43,10 +45,7 @@ python3 -m http.server 8000
 - `archive` guarda estudos e exercícios; vazio, a lista some da janela Projetos
 - Projeto de celular: `visual: { type: "shots", phone: true }` mostra a captura dentro de uma moldura de aparelho
 - Endereços por janela: `#arauto`, `#terminal`, `#contato`…
-- Quatro layouts com o mesmo conteúdo, trocados no seletor do topo, por `?layout=` ou pelo comando `layout` no terminal:
-  - `bento`: widgets que abrem janelas
-  - `readme`: ícones de área de trabalho e um README com tudo visível
-  - `explorador`: gerenciador de arquivos com barra lateral e páginas
-  - `dividido`: README rolável com terminal fixo ao lado
+- Tour de boas-vindas na primeira visita: vídeo gravado do próprio site (`assets/video/tour-pt|en`, WebM VP9 com MP4 de reserva, ~1 MB) com quatro passos sincronizados; reabre pelo `?` do topo ou pelo comando `tour`
+- Widget Stack: uma faixa por camada de `content.js > stack`, com logos do Simple Icons (`assets/js/icons.js`, CC0) que ganham a cor da marca no hover
 - Cursor próprio: seta preta com borda branca e contorno fino, com o rótulo da ação ao lado (abrir, arrastar, abrir link…); papel de parede com parallax
 - Português e inglês; respeita `prefers-reduced-motion`

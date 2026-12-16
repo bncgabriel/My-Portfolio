@@ -8,10 +8,11 @@ window.PORTFOLIO = {
     role: { pt: "Desenvolvedor full stack", en: "Full stack developer" },
     location: "João Pessoa, PB",
     email: "bncgabriel.dev@gmail.com",
+    whatsapp: { number: "5583996629399", label: "(83) 99662-9399" },
     github: "https://github.com/bncgabriel",
     linkedin: "https://linkedin.com/in/gabriel-benicioo",
     cv: "assets/docs/CV_Gabriel_Benicio.pdf",
-    photo: "assets/img/profile.jpg",
+    photo: "assets/img/profile-400.jpg",
     bio: {
       pt: "Sou desenvolvedor full stack na Egen Tech, onde trabalho em equipe em três sistemas de gestão de obras públicas. Antes, fui responsável técnico pelo sistema de pagamentos via Pix da CBTU. Trabalho do banco de dados à interface: APIs em Java, Python e Node, telas em Angular e React, e ferramentas desktop em Rust.",
       en: "I'm a full stack developer at Egen Tech, where I work in a team on three public works management systems. Before that, I was the technical lead for CBTU's Pix payment system. I work from the database to the interface: APIs in Java, Python and Node, screens in Angular and React, and desktop tools in Rust."
@@ -145,7 +146,7 @@ window.PORTFOLIO = {
   ],
 
   education: [
-    { name: { pt: "Bacharelado em Sistemas de Informação", en: "BSc in Information Systems" }, where: "UNIESP", when: "2025" },
+    { name: { pt: "Bacharelado em Sistemas de Informação", en: "BSc in Information Systems" }, where: "UNIESP", when: "2025 – 2026" },
     { name: { pt: "Tecnólogo em Sistemas para Internet", en: "Associate Degree in Internet Systems" }, where: "UNIESP", when: "2021 – 2024" }
   ],
 
